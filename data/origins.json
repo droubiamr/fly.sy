@@ -26,6 +26,7 @@
   {"id":"OM","name":{"ar":"عُمان","en":"Oman"},"m49":"512","hub":[58.28,23.59],"region":"gulf"},
 
   {"id":"RO","name":{"ar":"رومانيا","en":"Romania"},"m49":"642","hub":[26.1,44.57],"region":"europe","group":"eu"},
+  {"id":"GR","name":{"ar":"اليونان","en":"Greece"},"m49":"300","hub":[23.94,37.94],"region":"europe","group":"eu"},
 
   {"id":"LY","name":{"ar":"ليبيا","en":"Libya"},"m49":"434","hub":[13.28,32.89],"region":"other"},
   {"id":"AM","name":{"ar":"أرمينيا","en":"Armenia"},"m49":"051","hub":[44.4,40.15],"region":"other"}
