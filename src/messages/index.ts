@@ -252,7 +252,7 @@ const messages = {
         },
         {
           q: "هل توجد رحلات مباشرة من أوروبا إلى سوريا؟",
-          a: "نعم، عدد قليل منها: صن دير من برلين، وليف من دوسلدورف وكولن، وإيجيان من أثينا، وفلاي شام من دوسلدورف، والسورية للطيران من أمستردام وبرلين وكوبنهاغن وميونخ وفيينا، ودان إير من بوخارست (لم تُظهر لوحة الرحلات ولا متتبّع الرحلات أي رحلة لدان إير منذ أواخر تشرين الثاني 2026، وأُزيلت الرحلات المدرجة في 13 كانون الأول، فتحقق منها). معظم شركات الطيران الأوروبية الكبرى لا تطير إلى سوريا التزاماً بتوصية EASA بشأن الأجواء السورية، وهي توصية لا حظر، لذلك تمر معظم الرحلات الأخرى عبر إسطنبول أو الخليج، أو إلى بيروت ثم براً. وأعلنت يوروينغز رحلات إلى دمشق من هامبورغ ودوسلدورف وبرلين وشتوتغارت اعتباراً من 11 كانون الثاني 2027.",
+          a: "نعم، عدد قليل منها: صن دير من برلين، وليف من دوسلدورف وكولن، وإيجيان من أثينا، وفلاي شام من دوسلدورف، والسورية للطيران من أمستردام وبرلين وكوبنهاغن وميونخ وفيينا، ودان إير من بوخارست (من أواخر تشرين الثاني إلى 15 كانون الأول 2026 لم تُظهر لوحة الرحلات ومتتبّع الرحلات سوى رحلة واحدة لدان إير، إلى دمشق يوم 15 كانون الأول، وأُزيلت عدة رحلات مدرجة، فتحقق منها). معظم شركات الطيران الأوروبية الكبرى لا تطير إلى سوريا التزاماً بتوصية EASA بشأن الأجواء السورية، وهي توصية لا حظر، لذلك تمر معظم الرحلات الأخرى عبر إسطنبول أو الخليج، أو إلى بيروت ثم براً. وأعلنت يوروينغز رحلات إلى دمشق من هامبورغ ودوسلدورف وبرلين وشتوتغارت اعتباراً من 11 كانون الثاني 2027.",
         },
         {
           q: "من يقف خلف fly.sy؟",
@@ -604,7 +604,7 @@ const messages = {
         },
         {
           q: "Are there direct flights from Europe to Syria?",
-          a: "Yes, a few: Sundair from Berlin, LEAV Aviation from Düsseldorf and Cologne, AEGEAN from Athens, Fly Cham from Düsseldorf, Syrian Air from Amsterdam, Berlin, Copenhagen, Munich and Vienna, and Dan Air from Bucharest (the flight board and the flight tracker have shown no Dan Air flight since late November 2026, and the flights listed for 13 December were dropped, so check with the airline). Most of Europe's big airlines stay out, following EASA's advice on Syrian airspace (advice, not a ban), so most other trips connect through Istanbul or the Gulf, or fly to Beirut and continue overland. Eurowings has announced flights to Damascus from Hamburg, Düsseldorf, Berlin and Stuttgart from 11 January 2027.",
+          a: "Yes, a few: Sundair from Berlin, LEAV Aviation from Düsseldorf and Cologne, AEGEAN from Athens, Fly Cham from Düsseldorf, Syrian Air from Amsterdam, Berlin, Copenhagen, Munich and Vienna, and Dan Air from Bucharest (from late November to 15 December 2026 the flight board and the flight tracker showed only one Dan Air flight, to Damascus on 15 December, and several listed flights were dropped, so check with the airline). Most of Europe's big airlines stay out, following EASA's advice on Syrian airspace (advice, not a ban), so most other trips connect through Istanbul or the Gulf, or fly to Beirut and continue overland. Eurowings has announced flights to Damascus from Hamburg, Düsseldorf, Berlin and Stuttgart from 11 January 2027.",
         },
         {
           q: "Who is behind fly.sy?",
