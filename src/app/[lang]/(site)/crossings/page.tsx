@@ -67,7 +67,7 @@ export default async function CrossingsPage({ params }: Props) {
         ))}
       </ul>
       <div className="mt-8">
-        <HomsReisen offer="flights" locale={locale} />
+        <HomsReisen offer="taxi" locale={locale} />
       </div>
       <section id="airports" aria-labelledby="ap-h" className="mt-8">
         <h2 id="ap-h" className="text-xl font-bold tracking-tight">

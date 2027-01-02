@@ -124,7 +124,7 @@ for (const path of ["/nope", "/en/nope", "/crossings/nope", "/en/from/mars/to/da
   check(html.includes('name="robots" content="noindex'), `${path} 404 is noindex`)
 }
 
-for (const file of ["logo.svg", "flights.webp", "visa.webp", "umrah.webp"]) {
+for (const file of ["logo.svg", "flights.webp", "taxi.webp"]) {
   const r = await get(`${ORIGIN}/homs-reisen/${file}`)
   check(r.ok && r.headers.get("content-type")?.startsWith("image/"), `/homs-reisen/${file} is served as an image`)
 }

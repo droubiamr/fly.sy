@@ -100,7 +100,7 @@ export default async function LinksPage({ params }: Props) {
         const l = group in lede ? lede[group as keyof typeof lede] : null
         return (
           <Fragment key={group}>
-            {i === 1 && <HomsReisen offer="visa" locale={locale} />}
+            {i === 1 && <HomsReisen offer="flights" locale={locale} />}
             {/* scroll-mt clears the sticky header when a section or card is opened by its anchor. */}
             <section id={group} aria-labelledby={`${group}-h`} className="scroll-mt-20">
               <h2 id={`${group}-h`} className="text-xl font-bold tracking-tight">

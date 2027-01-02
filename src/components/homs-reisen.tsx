@@ -4,7 +4,7 @@ import { getI18n } from "@/lib/i18n"
 import type { Locale } from "@/lib/types"
 
 /** What the ad offers. Each page picks the one its reader is most likely to need. */
-export type Offer = "flights" | "visa" | "umrah"
+export type Offer = "flights" | "taxi"
 
 /** The agency's WhatsApp, the same number as on homs-reisen.de. */
 const WHATSAPP = "https://wa.me/491629171309"
@@ -12,8 +12,7 @@ const WHATSAPP = "https://wa.me/491629171309"
 // `focus` keeps the subject in view when the photo is cropped to the narrow side of a wide banner.
 const PHOTOS: Record<Offer, { width: number; height: number; focus: string }> = {
   flights: { width: 1080, height: 540, focus: "50% 50%" },
-  visa: { width: 640, height: 320, focus: "95% 50%" },
-  umrah: { width: 1080, height: 540, focus: "30% 50%" },
+  taxi: { width: 660, height: 310, focus: "85% 50%" },
 }
 
 /**

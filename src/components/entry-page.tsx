@@ -146,7 +146,8 @@ export function EntryPage(p: EntryParams, kind: Mode) {
         )}
       </section>
 
-      <HomsReisen offer="flights" locale={locale} />
+      {/* Jdeidet Yabous is the crossing on the road from Beirut, which the taxi takes. */}
+      <HomsReisen offer={id === "JDE" ? "taxi" : "flights"} locale={locale} />
 
       {roads.length > 0 && (
         <section aria-labelledby="roads-h">

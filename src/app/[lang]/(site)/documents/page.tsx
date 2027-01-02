@@ -48,7 +48,7 @@ export default async function DocumentsPage({ params }: Props) {
 
       {MODES.map((mode, i) => (
         <Fragment key={mode}>
-          {i === 1 && <HomsReisen offer="visa" locale={locale} />}
+          {i === 1 && <HomsReisen offer="taxi" locale={locale} />}
           <section aria-labelledby={`h-${mode}`}>
             <h2 id={`h-${mode}`} className="text-xl font-bold tracking-tight">
               {m.documents[mode]}

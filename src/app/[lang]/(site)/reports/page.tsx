@@ -87,7 +87,7 @@ export default async function ReportsPage({ params }: Props) {
         </ul>
       )}
       <div className="mt-8">
-        <HomsReisen offer="umrah" locale={locale} />
+        <HomsReisen offer="taxi" locale={locale} />
       </div>
     </div>
   )

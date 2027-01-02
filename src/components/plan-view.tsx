@@ -111,8 +111,8 @@ export function PlanView({ locale, country, city: dest, dir, heading }: PlanProp
           <AnswerLine answers={answers} />
           <WaySigns ways={ways} lead={lead} dest={dest} locale={locale} out={out} />
           <p className="text-xs text-muted-foreground">{m.estimates}</p>
-          {/* On the way out the next question is a visa, on the way in a ticket. */}
-          <HomsReisen offer={out ? "visa" : "flights"} locale={locale} />
+          {/* The taxi runs from Beirut airport to Damascus: shown when that road leads the answer, a ticket otherwise. */}
+          <HomsReisen offer={!out && dest === "damascus" && lead.sy.main === "JDE" ? "taxi" : "flights"} locale={locale} />
         </div>
 
         <aside className="flex min-w-0 flex-col gap-6">

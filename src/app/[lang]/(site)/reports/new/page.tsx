@@ -37,7 +37,7 @@ export default async function NewReportPage({ params }: Props) {
         <ReportForm contactUrl={`mailto:${DATA.meta.contact}`} />
       </div>
       <div className="mt-10">
-        <HomsReisen offer="umrah" locale={locale} />
+        <HomsReisen offer="flights" locale={locale} />
       </div>
     </div>
   )

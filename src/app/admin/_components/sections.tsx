@@ -13,7 +13,7 @@ import type { Stats } from "./use-stats"
 const PASSPORT: Record<string, string> = { sy: "Syrian", voa: "Visa on arrival", res: "Residence permit" }
 const eventValue = (e: EventRow) =>
   e.name === "passport" ? (PASSPORT[e.value] ?? e.value) : e.name === "ad_click" ? offerName(e.value) : e.name === "link" ? pathName(e.value) : e.value
-const offerName = (o: string) => ({ flights: "Flights", visa: "Visa", umrah: "Umrah" })[o] ?? (o || "Unknown")
+const offerName = (o: string) => ({ flights: "Flights", taxi: "Airport taxi", visa: "Visa", umrah: "Umrah" })[o] ?? (o || "Unknown")
 
 export function Actions({ slice, onFilter }: { slice: Slice; onFilter: (f: Filter) => void }) {
   const rows = useMemo(() => eventRows(slice.visits, slice.since, slice.until), [slice])

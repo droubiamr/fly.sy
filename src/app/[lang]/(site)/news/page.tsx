@@ -120,7 +120,7 @@ export default async function NewsPage({ params }: Props) {
 
   const items: { id: string; node: React.ReactNode; bare?: boolean }[] = DATA.news.map((n, index) => ({ id: n.id, node: card(n, index) }))
   // Between the third and fourth story; the first batch is one longer to make room for it.
-  items.splice(3, 0, { id: "homs-reisen", node: <HomsReisen offer="umrah" locale={locale} />, bare: true })
+  items.splice(3, 0, { id: "homs-reisen", node: <HomsReisen offer="taxi" locale={locale} />, bare: true })
 
   return (
     <div>

@@ -94,7 +94,7 @@ export default async function AboutPage({ params }: Props) {
         </ul>
       </section>
 
-      <HomsReisen offer="umrah" locale={locale} />
+      <HomsReisen offer="flights" locale={locale} />
 
       <section>
         <h2 className="mb-2 text-sm font-semibold">{m.about.faq}</h2>
@@ -154,6 +154,14 @@ export default async function AboutPage({ params }: Props) {
       <p className="text-xs leading-relaxed text-muted-foreground">
         <a href="https://commons.wikimedia.org/wiki/File:Umayyad_Mosque,_Damascus.jpg" className="underline underline-offset-4">
           {m.about.photo}
+        </a>{" "}
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" dir="ltr" className="underline underline-offset-4">
+          CC BY-SA 3.0
+        </a>
+      </p>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        <a href="https://commons.wikimedia.org/wiki/File:Damascus-Hejaz_station.jpg" className="underline underline-offset-4">
+          {m.about.taxiPhoto}
         </a>{" "}
         <a href="https://creativecommons.org/licenses/by-sa/3.0/" dir="ltr" className="underline underline-offset-4">
           CC BY-SA 3.0

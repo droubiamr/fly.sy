@@ -266,6 +266,7 @@ const messages = {
       joinText:
         "إذا عندك خبرة برمجية backend أو تصميمية frontend وتقدر تفيد الموقع من خبراتك، حط إيدك بإيدنا وخلينا نزبط الموقع بشكل يليق بسوريا والسوريين وزوارها الأعزاء من كل أنحاء العالم!",
       photo: "صورة دمشق في إعلان حمص للسياحة والسفر: برنار غانيون، ويكيميديا كومنز، بعد قصّها وتفتيحها. الرخصة:",
+      taxiPhoto: "صورة التاكسي في الإعلان: Heretiq، ويكيميديا كومنز، بعد قصّها. الرخصة:",
       fine: "هذا الموقع نقطة انطلاق للتحقق لا بديل عنه. الوضع يتغير بسرعة، والقواعد تُطبَّق أحياناً بشكل مختلف من موظف لآخر، وقد تكون معلومة صحيحة يوم مراجعتها وخاطئة اليوم. أكّد كل شيء مع شركة الطيران أو السفارة، ولا تشترِ تذكرة غير قابلة للاسترداد قبل أن تتأكد من أوراقك.",
     },
     // The Homs Reisen ads (src/components/homs-reisen.tsx). The titles are the agency's own wording, dialect included:
@@ -284,17 +285,11 @@ const messages = {
         message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز تذكرة طيران.",
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
-      visa: {
-        title: "لازملك تأشيرة ومتردد كيف تقدم؟",
-        cta: "اطلب تأشيرتك",
-        message: "مرحباً، وصلت لعندكم من fly.sy وبدي أقدّم على تأشيرة.",
-        alt: "جواز سفر وتأشيرة",
-      },
-      umrah: {
-        title: "تفرغ للعبادة واترك باقي التفاصيل علينا",
-        cta: "احجز عمرتك",
-        message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز عمرة.",
-        alt: "المسجد النبوي في المدينة المنورة ليلاً",
+      taxi: {
+        title: "من مطار بيروت لبيتك في الشام ب75€ فقط",
+        cta: "احجز التاكسي",
+        message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز تاكسي من مطار بيروت للشام.",
+        alt: "تاكسي أصفر في دمشق",
       },
     },
     disclaimer: {
@@ -648,6 +643,7 @@ const messages = {
       joinText:
         "If you have backend or frontend design experience and can help the site with your skills, join hands with us and let's make it worthy of Syria, Syrians, and their dear visitors from all over the world!",
       photo: "Photo of Damascus in the Homs Reisen ad: Bernard Gagnon, Wikimedia Commons, cropped and brightened. Licence:",
+      taxiPhoto: "Photo of the taxi in the ad: Heretiq, Wikimedia Commons, cropped. Licence:",
       fine: "This site is a starting point for checking, not a substitute for it. Things change fast, rules are applied differently by different officials, and a line that was right when we checked it may be wrong today. Confirm everything with the airline or the embassy, and don't buy a non-refundable ticket before your paperwork is settled.",
     },
     homs: {
@@ -663,17 +659,11 @@ const messages = {
         message: "Hello, I found you on fly.sy and I'd like to book a flight.",
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
-      visa: {
-        title: "Need a visa but not sure how to apply?",
-        cta: "Apply for my visa",
-        message: "Hello, I found you on fly.sy and I'd like to apply for a visa.",
-        alt: "A passport and a visa",
-      },
-      umrah: {
-        title: "Focus on worship and leave the details to us",
-        cta: "Book my Umrah",
-        message: "Hello, I found you on fly.sy and I'd like to book an Umrah trip.",
-        alt: "The Prophet's Mosque in Madinah at night",
+      taxi: {
+        title: "From Beirut airport to your home in Damascus for only €75",
+        cta: "Book my taxi",
+        message: "Hello, I found you on fly.sy and I'd like to book a taxi from Beirut airport to Damascus.",
+        alt: "A yellow taxi in Damascus",
       },
     },
     disclaimer: {
