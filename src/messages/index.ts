@@ -236,7 +236,7 @@ const messages = {
       faqs: [
         {
           q: "هل مطار دمشق الدولي يعمل؟",
-          a: "نعم بحسب هيئة الطيران المدني ولوحة المطار: يعمل بانتظام منذ 8 نيسان 2026 مع نحو 30 رحلة مغادرة يومياً. صفحة المطار تعرض الحالة الحالية وشركات الطيران التي تهبط فيه وتاريخ آخر مراجعة.",
+          a: "ليس يوم 2 كانون الثاني 2027: علّقت هيئة الطيران المدني الرحلات من مطار دمشق الدولي وإليه احترازياً لمدة 24 ساعة، من الساعة 2:30 من صباح السبت 2 كانون الثاني حتى 2:30 من صباح الأحد 3 كانون الثاني (بتوقيت دمشق)، وقالت إن مطاري حلب ودير الزور يعملان بشكل طبيعي. وكان المطار يعمل بانتظام منذ 8 نيسان 2026 مع نحو 30 رحلة مغادرة يومياً. صفحة المطار تعرض الحالة الحالية وشركات الطيران التي تهبط فيه وتاريخ آخر مراجعة.",
         },
         {
           q: "ما الموقع الرسمي لمطار دمشق الدولي؟",
@@ -618,7 +618,7 @@ const messages = {
       faqs: [
         {
           q: "Is Damascus International Airport open?",
-          a: "Yes, according to the civil aviation authority and the airport's own board: regular operations since 8 April 2026, about 30 departures a day. The airport's page lists its current status, the airlines landing there and the date it was last checked.",
+          a: "Not on 2 January 2027: the civil aviation authority suspended flights to and from Damascus International Airport for 24 hours as a precaution, from 02:30 on Saturday 2 January to 02:30 on Sunday 3 January (Damascus time), and said Aleppo and Deir ez-Zor airports were working normally. Before that the airport had run regularly since 8 April 2026, with about 30 departures a day. The airport's page lists its current status, the airlines landing there and the date it was last checked.",
         },
         {
           q: "What is the official website of Damascus International Airport?",
