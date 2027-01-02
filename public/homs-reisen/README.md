@@ -17,10 +17,7 @@ The words are in `src/messages/index.ts` under `homs`. Checked on homs-reisen.de
 
 | Claim | Where it comes from |
 |---|---|
-| 4.9, over 200 reviews | Google rating shown on every service page (214 reviews) |
-| Suitable times and fares, great service | The agency's own words, and `/flights/` |
-| Over 8 years with visas | The agency's own words. Its site says "since 2018" |
-| Umrah groups from Europe and Syria on the same trip | The agency's own words. Its trip pages listed German airports only |
+| 4.9 on Google | Google rating shown on every service page (214 reviews) |
 | We reply 24/7 | The agency's own promise. Its site still said "usually the same working day" |
 
 The ads never promise that a visa will be granted: the embassy decides that.

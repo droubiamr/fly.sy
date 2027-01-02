@@ -275,24 +275,21 @@ const messages = {
     homs: {
       label: "إعلان",
       rating: "4.9",
-      reviews: "+200 تقييم على Google",
+      ratedOn: "على Google",
       reply: "نرد عليك على مدار الساعة 24/7",
       name: "حمص للسياحة والسفر",
       flights: {
         title: "حاجتك تدوير وخلينا نلاقيلك أنسب طريق!",
-        text: "تذاكر طيران بأنسب الأوقات والأسعار مع خدمة عملاء مميزة.",
         cta: "احجز رحلتك",
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
       visa: {
         title: "لازملك تأشيرة ومتردد كيف تقدم؟",
-        text: "خبرة أكثر من 8 سنوات في مجال التأشيرات. نتولّى استخراج التأشيرة ومعالجتها وأنت مرتاح البال.",
         cta: "اطلب تأشيرتك",
         alt: "جواز سفر وتأشيرة",
       },
       umrah: {
         title: "تفرغ للعبادة واترك باقي التفاصيل علينا",
-        text: "تنظيم حملات عمرة من أوروبا وسوريا ضمن نفس الرحلة والأوقات من البداية حتى النهاية.",
         cta: "احجز عمرتك",
         alt: "المسجد النبوي في المدينة المنورة ليلاً",
       },
@@ -653,24 +650,21 @@ const messages = {
     homs: {
       label: "Ad",
       rating: "4.9",
-      reviews: "200+ Google reviews",
+      ratedOn: "on Google",
       reply: "We reply 24/7",
       name: "Homs Reisen",
       flights: {
         title: "Enough searching. Let us find your best way there!",
-        text: "Flights at the times and prices that suit you best, with great customer service.",
         cta: "Book my flight",
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
       visa: {
         title: "Need a visa but not sure how to apply?",
-        text: "Over 8 years of experience with visas. We take care of your application while you relax.",
         cta: "Apply for my visa",
         alt: "A passport and a visa",
       },
       umrah: {
         title: "Focus on worship and leave the details to us",
-        text: "Umrah groups from Europe and Syria, on the same trip and the same dates from start to finish.",
         cta: "Book my Umrah",
         alt: "The Prophet's Mosque in Madinah at night",
       },

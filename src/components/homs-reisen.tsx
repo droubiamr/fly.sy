@@ -51,32 +51,23 @@ export function HomsReisen({ offer, locale }: { offer: Offer; locale: Locale }) 
           <span className="absolute end-2 top-2 rounded-md bg-white px-2 py-0.5 text-xs font-bold text-[#005aaa]">{m.homs.label}</span>
         </span>
 
-        <span className="flex min-w-0 flex-col px-2 pt-3.5 pb-2 @md:py-3 @md:ps-3 @md:pe-5">
+        <span className="flex min-w-0 flex-col justify-center px-2 pt-3.5 pb-2 @md:py-4 @md:ps-3 @md:pe-5">
           <span className="flex items-center justify-between gap-3">
             <Image src="/homs-reisen/logo.svg" alt={m.homs.name} width={431} height={104} unoptimized loading="lazy" className="h-8 w-auto" />
-            <span className="grid justify-items-end text-end leading-tight">
-              <span className="flex items-center gap-1 text-sm font-bold">
-                <Star className="size-3.5 shrink-0 fill-current" aria-hidden="true" />
-                {m.homs.rating}
-              </span>
-              <span className="text-xs">{m.homs.reviews}</span>
+            <span className="flex items-center gap-1 text-sm">
+              <Star className="size-3.5 shrink-0 fill-current" aria-hidden="true" />
+              <b className="font-bold">{m.homs.rating}</b> {m.homs.ratedOn}
             </span>
           </span>
           <span className="mt-3.5 text-[21px] leading-snug font-bold text-balance">{copy.title}</span>
-          <span className="mt-1.5 text-sm leading-relaxed text-pretty">{copy.text}</span>
           <span className="mt-3 flex items-center gap-2.5 text-[14.5px] font-bold">
             <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#92af2a] text-[#01203f]" aria-hidden="true">
               <MessageCircleMore className="size-5" strokeWidth={2.2} />
             </span>
             {m.homs.reply}
           </span>
-          <span className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="inline-flex h-12 grow items-center justify-center rounded-lg bg-[#e0871a] px-6 text-base font-bold text-[#01203f] shadow-[inset_0_0_0_3px_#e0871a,inset_0_0_0_4.5px_#01203f] transition-transform duration-150 ease-out group-active:scale-[0.97] @md:grow-0">
-              {copy.cta}
-            </span>
-            <span dir="ltr" className="text-[13px] font-medium underline-offset-4 group-hover:underline">
-              homs-reisen.de
-            </span>
+          <span className="mt-3.5 inline-flex h-12 items-center justify-center rounded-lg bg-[#e0871a] px-8 text-base font-bold text-[#01203f] shadow-[inset_0_0_0_3px_#e0871a,inset_0_0_0_4.5px_#01203f] transition-transform duration-150 ease-out group-active:scale-[0.97] @md:self-start">
+            {copy.cta}
           </span>
         </span>
       </a>
