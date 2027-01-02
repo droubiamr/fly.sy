@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { MessageCircleMore } from "lucide-react"
+import { MessageCircleMore, Star } from "lucide-react"
 import { getI18n } from "@/lib/i18n"
 import type { Locale } from "@/lib/types"
 
@@ -59,9 +59,18 @@ export function HomsReisen({ offer, locale }: { offer: Offer; locale: Locale }) 
         </span>
 
         <span className="flex min-w-0 flex-col items-start px-5 py-4 @md:py-6 @md:pe-7">
-          <Image src="/homs-reisen/logo.svg" alt={m.homs.name} width={431} height={104} unoptimized loading="lazy" className="h-8 w-auto" />
+          <span className="flex w-full items-center justify-between gap-3">
+            <Image src="/homs-reisen/logo.svg" alt={m.homs.name} width={431} height={104} unoptimized loading="lazy" className="h-8 w-auto" />
+            <span className="grid justify-items-end text-end leading-tight">
+              <span className="flex items-center gap-1 text-[14px] font-bold">
+                <Star className="size-3.5 shrink-0 fill-[#ffc069] text-[#ffc069]" aria-hidden="true" />
+                {m.homs.rating}
+              </span>
+              <span className="text-[11.5px] text-white/85">{m.homs.reviews}</span>
+            </span>
+          </span>
           <span className="mt-3 text-[21px] leading-snug font-bold text-balance">{copy.title}</span>
-          <span className="mt-1.5 text-[13.5px] leading-relaxed text-white/85">{copy.text}</span>
+          <span className="mt-1.5 text-[13.5px] leading-relaxed text-pretty text-white/85">{copy.text}</span>
           <span className="mt-3 flex items-center gap-2 text-[14.5px] font-bold text-[#ffc069]">
             <MessageCircleMore className="size-[18px] shrink-0" strokeWidth={2.4} aria-hidden="true" />
             {m.homs.reply}

@@ -270,26 +270,31 @@ const messages = {
     },
     // The Homs Reisen ad (src/components/homs-reisen.tsx). The figures are on
     // homs-reisen.de (check them there before changing one); the round-the-clock reply is the owner's own commitment (Jan 2027).
+    // The Homs Reisen ads. Each title speaks to one worry, the text answers it, and the button names what the page
+    // behind it really gives. Every claim must stand on homs-reisen.de or in its Google reviews: see
+    // public/homs-reisen/README.md before changing one.
     homs: {
       label: "إعلان",
+      rating: "4.9",
+      reviews: "+200 تقييم على Google",
       reply: "نرد عليك على مدار الساعة 24/7",
       name: "حمص للسياحة والسفر",
       flights: {
-        title: "أهلك في سوريا ينتظرونك. اترك همّ التذكرة لنا",
-        text: "نقارن لك الأسعار، ونبقى معك بعد الدفع أيضاً: إن تغيّرت رحلتك تابعنا الأمر معك.",
+        title: "«قلت بقلبي خلصانة، راحت التذكرة وخلص»",
+        text: "كتبها على Google مسافر فاتته الطائرة، فتابعنا مع شركة الطيران حتى وصله تعويض. نقارن لك الأسعار قبل الدفع، ونبقى معك بعده.",
         cta: "اطلب سعر رحلتك",
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
       visa: {
-        title: "ورقة ناقصة قد تضيّع عليك التأشيرة",
-        text: "نجهّز الطلب معك ونتابعه حتى صدور القرار. أكثر من 3300 تأشيرة صدرت لمسافرينا.",
-        cta: "ابدأ طلب تأشيرتك",
+        title: "تخاف أن تضيع تأشيرتك بسبب ورقة ناقصة؟",
+        text: "السعودية أو تركيا أو مصر: أرسل طلبك في دقيقتين، ونحن نراجع أوراقك ونتابعه حتى القرار. أكثر من 3300 تأشيرة صدرت لمسافرينا.",
+        cta: "اختر تأشيرتك",
         alt: "جواز سفر وتأشيرة",
       },
       umrah: {
-        title: "تفرّغ أنت للعبادة، ونحن نتولّى الباقي",
-        text: "عمرة من ألمانيا، بتأشيرتها وطيرانها وفنادقها. وثق بنا أكثر من 5800 مسافر.",
-        cta: "المواعيد والأسعار",
+        title: "كم مرة قلت: السنة القادمة أعتمر؟",
+        text: "من ألمانيا نرتّب لك التأشيرة والطيران والفندق والمواصلات، فلا يبقى عليك إلا العبادة. خدمنا أكثر من 5800 أخ وأخت منذ 2018.",
+        cta: "اختر موعد عمرتك",
         alt: "المسجد النبوي في المدينة المنورة ليلاً",
       },
     },
@@ -648,24 +653,26 @@ const messages = {
     },
     homs: {
       label: "Ad",
+      rating: "4.9",
+      reviews: "200+ Google reviews",
       reply: "We reply around the clock, 24/7",
       name: "Homs Reisen",
       flights: {
-        title: "Your family is waiting. Leave the ticket to us",
-        text: "We compare the fares, and we're still here after you pay: if your flight changes, we sort it out with you.",
+        title: "“I thought: that’s it, the ticket is gone”",
+        text: "A traveller who missed a flight wrote this on Google. We stayed on the airline until compensation came. We compare fares before you pay, and stay with you after.",
         cta: "Get my fare",
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
       visa: {
-        title: "One missing paper can cost you the visa",
-        text: "We prepare your application with you and follow it until the decision. Over 3,300 visas issued to our travellers.",
-        cta: "Start my visa",
+        title: "Worried one missing paper will cost you the visa?",
+        text: "Saudi Arabia, Turkey or Egypt: send your request in two minutes. We check your papers and follow it until the decision. Over 3,300 visas issued to our travellers.",
+        cta: "Choose my visa",
         alt: "A passport and a visa",
       },
       umrah: {
-        title: "You focus on worship. We handle the rest",
-        text: "Umrah from Germany with visa, flights and hotels arranged. Over 5,800 travellers have trusted us.",
-        cta: "Dates & prices",
+        title: "How many times have you said “Umrah, next year”?",
+        text: "From Germany, we arrange your visa, flights, hotel and transfers, so all that is left for you is worship. Over 5,800 travellers served since 2018.",
+        cta: "Choose my dates",
         alt: "The Prophet's Mosque in Madinah at night",
       },
     },
