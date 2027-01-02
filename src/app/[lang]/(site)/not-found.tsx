@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { VisitTracker } from "@/components/visit-tracker"
 import { getMessages } from "@/messages"
 
 /**
@@ -40,6 +41,7 @@ export default function NotFound() {
   const en = getMessages("en").notFound
   return (
     <div style={page}>
+      <VisitTracker missing />
       <Link href="/" dir="ltr" style={{ ...a, background: "none", padding: 0, fontSize: 22, fontWeight: 700, color: "#1c2a25" }}>
         fly<span style={{ color: "#0e5c3f" }}>.sy</span>
       </Link>

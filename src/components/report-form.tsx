@@ -1,8 +1,9 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { useActionState, useState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import { DATA } from "@/lib/data"
+import { trackEvent } from "@/lib/beacon"
 import type { Passport } from "@/lib/types"
 import { submitReport, type SubmitState } from "@/app/[lang]/(site)/reports/actions"
 import { useLocale, useMessages } from "@/components/messages-provider"
@@ -23,6 +24,11 @@ export function ReportForm({ contactUrl }: { contactUrl: string }) {
   const [state, action, pending] = useActionState<SubmitState, FormData>(submitReport, null)
   const [entry, setEntry] = useState<string>("JDE")
   const [passport, setPassport] = useState<Passport>("sy")
+
+  const sent = state?.ok === true
+  useEffect(() => {
+    if (sent) trackEvent("report_sent")
+  }, [sent])
 
   if (state?.ok) {
     return (

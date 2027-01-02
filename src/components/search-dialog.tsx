@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
+import { trackEvent } from "@/lib/beacon"
 import type { SearchGroup, SearchItem } from "@/lib/search"
 import { useLocale, useMessages } from "@/components/messages-provider"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
@@ -26,14 +27,28 @@ export default function SearchDialog({ open, onOpenChange }: { open: boolean; on
     }
   }, [locale])
 
+  // What people look for, and what they look for and do not find: a search that ended with no choice made.
+  const query = useRef("")
+  const close = (next: boolean) => {
+    if (!next && query.current) trackEvent("search_none", query.current)
+    query.current = ""
+    onOpenChange(next)
+  }
   const go = (href: string) => {
+    if (query.current) trackEvent("search", query.current)
+    query.current = ""
     onOpenChange(false)
     router.push(href)
   }
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange} title={m.nav.search} description={m.nav.searchHint}>
-      <CommandInput placeholder={m.nav.searchHint} />
+    <CommandDialog open={open} onOpenChange={close} title={m.nav.search} description={m.nav.searchHint}>
+      <CommandInput
+        placeholder={m.nav.searchHint}
+        onValueChange={(v) => {
+          query.current = v.trim().toLowerCase().slice(0, 80)
+        }}
+      />
       <CommandList className="max-h-[min(60vh,420px)]">
         <CommandEmpty>{items ? m.nav.searchEmpty : m.nav.searchLoading}</CommandEmpty>
         {items &&

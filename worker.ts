@@ -20,9 +20,14 @@ import { SESSION_COOKIE } from "./src/lib/admin-cookie"
 import type { D1Database } from "./src/lib/db"
 import { SECURITY_HEADERS } from "./src/lib/security-headers"
 import { pageKey, segmentFile } from "./src/lib/static-route"
-import { cookieValue, trackView, type Cf } from "./src/lib/track"
+import { cookieValue, loadStatement, trackView, type Cf } from "./src/lib/track"
 
-type Env = { ASSETS: { fetch(req: Request): Promise<Response> }; DB?: D1Database }
+type Env = {
+  ASSETS: { fetch(req: Request): Promise<Response> }
+  DB?: D1Database
+  TRACK_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> }
+}
+type Ctx = { waitUntil(p: Promise<unknown>): void }
 type Manifest = { pages: string[]; pageHeaders: Record<string, string>; files: Record<string, Record<string, string>> }
 
 const { pages, pageHeaders, files } = manifest as Manifest
@@ -33,13 +38,13 @@ const PAGE = { ...pageHeaders, "cache-control": "s-maxage=31536000", vary: VARY 
 const SEGMENT = Object.fromEntries(Object.entries(PAGE).filter(([k]) => k !== "x-nextjs-stale-time"))
 
 const worker = {
-  async fetch(request: Request, env: Env, ctx: unknown): Promise<Response> {
-    return (await fromAssets(request, env)) ?? (await track(request, env)) ?? openNext.fetch(request, env, ctx)
+  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
+    return (await fromAssets(request, env, ctx)) ?? (await track(request, env)) ?? openNext.fetch(request, env, ctx)
   },
 }
 export default worker
 
-async function fromAssets(req: Request, env: Env): Promise<Response | null> {
+async function fromAssets(req: Request, env: Env, ctx: Ctx): Promise<Response | null> {
   if (req.method !== "GET" && req.method !== "HEAD") return null
   const url = new URL(req.url)
 
@@ -48,7 +53,11 @@ async function fromAssets(req: Request, env: Env): Promise<Response | null> {
 
   const page = pageKey(url.pathname, url.searchParams)
   if (!page || !PAGES.has(page)) return null
-  if (req.headers.get("rsc") !== "1") return serve(env, req, `${page}.page`, { ...PAGE, "content-type": "text/html; charset=utf-8" })
+  if (req.headers.get("rsc") !== "1") {
+    const res = await serve(env, req, `${page}.page`, { ...PAGE, "content-type": "text/html; charset=utf-8" })
+    if (res && req.method === "GET") countLoad(req, env, ctx)
+    return res
+  }
 
   // A prefetch segment. A navigation, or a prefetch of the whole page, stays with Next: the router only sends
   // those when it has no segments for the page, which for these pages is rare.
@@ -86,9 +95,20 @@ function withSecurity(res: Response): Response {
   return res
 }
 
+/** One page sent, counted per day by who asked (page_loads), after the response is on its way. */
+function countLoad(req: Request, env: Env, ctx: Ctx) {
+  if (!env.DB || cookieValue(req, SESSION_COOKIE) !== undefined) return
+  const s = loadStatement(req, env.DB)
+  if (s) ctx.waitUntil(s.run().catch((e) => console.error("page load not counted:", e)))
+}
+
 async function track(req: Request, env: Env): Promise<Response | null> {
   if (req.method !== "POST" || new URL(req.url).pathname !== "/api/track") return null
   // A signed-in admin's views are not counted; checking the session is Next's job.
   if (cookieValue(req, SESSION_COOKIE) !== undefined) return null
+  // D1's free plan stops answering, reports and sign-in included, once a day's writes are used up, so one address
+  // cannot spend them. High enough for the many phones a mobile network in Syria puts behind one address.
+  const ok = await env.TRACK_LIMITER?.limit({ key: req.headers.get("cf-connecting-ip") ?? "" }).catch(() => null)
+  if (ok && !ok.success) return withSecurity(new Response(null, { status: 429 }))
   return withSecurity(await trackView(req, { db: env.DB ?? null, cf: (req as { cf?: Cf }).cf, signedIn: async () => false }))
 }

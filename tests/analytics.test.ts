@@ -1,16 +1,17 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import {
+  botName,
   change,
   clientIp,
   countryFrom,
   deviceFrom,
-  fillSeries,
+  inAppSource,
   isVisitorId,
   localeOfPath,
   niceScale,
   normalizePath,
-  rangeWindow,
+  referrerPage,
   sourceFrom,
 } from "../src/lib/analytics.ts"
 import { checkAdminPassword, hashPassword, newSessionToken, safeEqual, tokenHash, totpFor, totpStep, verifyPassword, newTotpSecret } from "../src/lib/auth-crypto.ts"
@@ -46,6 +47,31 @@ test("source: utm_source wins, then the referring host; the site itself is not a
   assert.equal(sourceFrom("not a url", null, OWN), null)
 })
 
+test("source: Android apps and in-app browsers are named, and the referring page loses its query", () => {
+  assert.equal(sourceFrom("android-app://org.telegram.messenger/", null, OWN), "org.telegram.messenger")
+  assert.equal(inAppSource("Mozilla/5.0 (iPhone) AppleWebKit/605 Mobile/15E148 Instagram 300.0"), "instagram.com")
+  assert.equal(inAppSource("Mozilla/5.0 (iPhone) AppleWebKit/605 Version/18 Safari/604.1"), null)
+  assert.equal(referrerPage("https://www.reddit.com/r/Syria/?utm=1&email=a@b.c", OWN), "reddit.com/r/Syria")
+  assert.equal(referrerPage("https://www.google.com/", OWN), null)
+  assert.equal(referrerPage("https://fly.sy/en", OWN), null)
+})
+
+test("bots are named; browsers, in-app ones included, are not bots", () => {
+  assert.equal(botName("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"), "Google")
+  assert.equal(botName("Mozilla/5.0 AppleWebKit/537.36; compatible; GPTBot/1.2"), "OpenAI training")
+  assert.equal(botName("WhatsApp/2.23.20.0"), "WhatsApp link preview")
+  assert.equal(botName("curl/8.5.0"), "Scripts")
+  assert.equal(botName("SomethingBot/1.0"), "Other bots")
+  assert.equal(botName(""), "Scripts")
+  for (const ua of [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/500.0]",
+    "Mozilla/5.0 (Linux; Android 11; CUBOT NOTE 20) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36",
+    "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36 WhatsApp/2.24",
+  ])
+    assert.equal(botName(ua), null, ua)
+})
+
 test("country drops Cloudflare's placeholders", () => {
   assert.equal(countryFrom("de"), "DE")
   assert.equal(countryFrom("XX"), null)
@@ -65,24 +91,6 @@ test("visitor ids are UUIDs and nothing else", () => {
   assert.ok(isVisitorId(crypto.randomUUID()))
   assert.ok(!isVisitorId("not-a-uuid"))
   assert.ok(!isVisitorId(undefined))
-})
-
-test("ranges: whole buckets, and a previous window of the same length", () => {
-  const now = new Date("2026-09-23T13:45:00Z")
-  const d7 = rangeWindow("7d", now)
-  assert.equal(d7.until.toISOString(), "2026-09-24T00:00:00.000Z")
-  assert.equal(d7.since.toISOString(), "2026-09-17T00:00:00.000Z")
-  assert.equal(d7.prevSince.toISOString(), "2026-09-10T00:00:00.000Z")
-  assert.equal(d7.bucket, "day")
-  const h = rangeWindow("24h", now)
-  assert.equal(h.until.toISOString(), "2026-09-23T14:00:00.000Z")
-  assert.equal(h.since.toISOString(), "2026-09-22T14:00:00.000Z")
-  assert.equal(h.bucket, "hour")
-
-  const filled = fillSeries([{ t: "2026-09-18T00:00:00+00:00", views: 5, visitors: 2 }], d7.since, d7.until, "day")
-  assert.equal(filled.length, 7)
-  assert.deepEqual(filled[1], { t: "2026-09-18T00:00:00.000Z", views: 5, visitors: 2 })
-  assert.equal(filled[0].views, 0)
 })
 
 test("axis scale is round and covers the data", () => {

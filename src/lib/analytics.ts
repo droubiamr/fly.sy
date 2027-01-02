@@ -5,6 +5,9 @@ export const VISITOR_COOKIE = "fsy_vid"
 /** Chrome caps cookie lifetime at 400 days; asking for more is silently cut to that. */
 export const VISITOR_COOKIE_MAX_AGE = 400 * 24 * 60 * 60
 
+/** Set by the dashboard in the owner's browser, so their visits stay uncounted after they sign out. */
+export const OWNER_COOKIE = "fsy_own"
+
 export type Device = "mobile" | "tablet" | "desktop" | "other"
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -35,6 +38,8 @@ export function sourceFrom(referrer: unknown, utm: unknown, ownHosts: readonly s
   let host: string
   try {
     const url = new URL(referrer)
+    // Android apps name themselves: android-app://org.telegram.messenger/
+    if (url.protocol === "android-app:") return /^[a-z0-9._]{3,100}$/i.test(url.hostname) ? url.hostname.toLowerCase() : null
     if (url.protocol !== "http:" && url.protocol !== "https:") return null
     host = url.hostname.toLowerCase().replace(/^www\./, "")
   } catch {
@@ -71,45 +76,73 @@ export function deviceFrom(type: string | undefined): Device {
 /** A short product name, trimmed to what the column holds. */
 export const shortName = (name: string | undefined): string | null => (name ? name.slice(0, 40) : null)
 
-// ——— Dashboard periods ———
-
-export const RANGES = ["24h", "7d", "30d", "90d"] as const
-export type Range = (typeof RANGES)[number]
-export type Bucket = "hour" | "day"
-
-export const isRange = (v: unknown): v is Range => RANGES.includes(v as Range)
-
-const HOUR = 60 * 60 * 1000
-const DAY = 24 * HOUR
-
-/**
- * The window a range covers, ending now, and the window of the same length just before it (for the
- * "vs previous period" deltas). Day ranges start at a UTC midnight so each bucket is a whole day.
- */
-export function rangeWindow(range: Range, now = new Date()) {
-  if (range === "24h") {
-    const until = new Date(Math.floor(now.getTime() / HOUR) * HOUR + HOUR)
-    const since = new Date(until.getTime() - 24 * HOUR)
-    return { since, until, prevSince: new Date(since.getTime() - 24 * HOUR), bucket: "hour" as Bucket }
-  }
-  const days = range === "7d" ? 7 : range === "30d" ? 30 : 90
-  const until = new Date(Math.floor(now.getTime() / DAY) * DAY + DAY)
-  const since = new Date(until.getTime() - days * DAY)
-  return { since, until, prevSince: new Date(since.getTime() - days * DAY), bucket: "day" as Bucket }
+/** The referring page as host and path, without its query, which can hold personal data. Null for a bare host. */
+export function referrerPage(referrer: unknown, ownHosts: readonly string[]): string | null {
+  const host = sourceFrom(referrer, null, ownHosts)
+  if (!host || typeof referrer !== "string" || !/^https?:/i.test(referrer)) return null
+  const path = new URL(referrer).pathname.replace(/\/+$/, "")
+  return path ? (host + path).slice(0, 300) : null
 }
 
-export type Point = { t: string; views: number; visitors: number }
+/** Apps that open links in their own browser often send no referrer, but say who they are in the user agent. */
+export function inAppSource(userAgent: string): string | null {
+  for (const [re, source] of IN_APP) if (re.test(userAgent)) return source
+  return null
+}
+const IN_APP: readonly [RegExp, string][] = [
+  [/Instagram/, "instagram.com"],
+  [/FBAN|FBAV|FB_IAB/, "facebook.com"],
+  [/musical_ly|BytedanceWebview|TikTok/i, "tiktok.com"],
+  [/Snapchat/, "snapchat.com"],
+  [/Telegram/, "telegram.org"],
+  [/WhatsApp/, "whatsapp.com"],
+  [/LinkedInApp/, "linkedin.com"],
+]
 
-/** One point per bucket across the window, zeros where the database had no rows. */
-export function fillSeries(rows: readonly Point[], since: Date, until: Date, bucket: Bucket): Point[] {
-  const step = bucket === "hour" ? HOUR : DAY
-  const byTime = new Map(rows.map((r) => [new Date(r.t).getTime(), r]))
-  const out: Point[] = []
-  for (let t = since.getTime(); t < until.getTime(); t += step) {
-    const r = byTime.get(t)
-    out.push({ t: new Date(t).toISOString(), views: r?.views ?? 0, visitors: r?.visitors ?? 0 })
+const BOTS: readonly [RegExp, string][] = [
+  [/Google-InspectionTool|Googlebot|GoogleOther|Storebot-Google/i, "Google"],
+  [/AdsBot-Google|Mediapartners-Google/i, "Google Ads"],
+  [/bingbot|BingPreview/i, "Bing"],
+  [/YandexBot|YandexImages|YandexMobileBot/i, "Yandex"],
+  [/DuckDuckBot|DuckAssistBot/i, "DuckDuckGo"],
+  [/Baiduspider/i, "Baidu"],
+  [/Applebot/i, "Apple"],
+  [/PetalBot/i, "Petal (Huawei)"],
+  [/ChatGPT-User/i, "ChatGPT, asked by a user"],
+  [/OAI-SearchBot/i, "ChatGPT search"],
+  [/GPTBot/i, "OpenAI training"],
+  [/Claude-User/i, "Claude, asked by a user"],
+  [/Claude-SearchBot/i, "Claude search"],
+  [/ClaudeBot|anthropic-ai/i, "Anthropic training"],
+  [/PerplexityBot|Perplexity-User/i, "Perplexity"],
+  [/meta-externalagent|meta-externalfetcher/i, "Meta AI"],
+  [/Bytespider|TikTokSpider/i, "ByteDance"],
+  [/Amazonbot/i, "Amazon"],
+  [/CCBot/i, "Common Crawl"],
+  [/facebookexternalhit|Facebot/i, "Facebook link preview"],
+  [/WhatsApp\//i, "WhatsApp link preview"],
+  [/TelegramBot/i, "Telegram link preview"],
+  [/Twitterbot/i, "X link preview"],
+  [/LinkedInBot|Slackbot|Discordbot|SkypeUriPreview/i, "Other link previews"],
+  [/AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot/i, "SEO tools"],
+  [/pingdom|uptimerobot|statuscake|betterstack|Site24x7/i, "Uptime checks"],
+]
+const SCRIPTS = /headless|lighthouse|phantomjs|puppeteer|playwright|curl\/|wget\/|python|Go-http-client|okhttp|axios|node-fetch|undici|java\/|libwww|scrapy|httpx/i
+// Cubot makes phones.
+const GENERIC_BOT = /(?<!cu)bot\b|crawl|spider|slurp|preview|scanner|monitor/i
+
+/**
+ * Who asked for a page, from the user agent: a known bot's name, "Other bots", "Scripts", or null for a browser.
+ * WhatsApp's in-app browser carries a browser's user agent; only its link preview starts with WhatsApp/.
+ */
+export function botName(userAgent: string | null | undefined): string | null {
+  const ua = userAgent ?? ""
+  if (!ua) return "Scripts"
+  for (const [re, name] of BOTS) {
+    if (name === "WhatsApp link preview" ? /^WhatsApp\//.test(ua) : re.test(ua)) return name
   }
-  return out
+  if (SCRIPTS.test(ua)) return "Scripts"
+  return GENERIC_BOT.test(ua) ? "Other bots" : null
 }
 
 /** A round axis maximum at or above the data, and the tick step that divides it into at most four. */
