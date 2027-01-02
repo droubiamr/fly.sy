@@ -6,7 +6,7 @@ Used by `src/components/homs-reisen.tsx`.
 |---|---|---|
 | `logo.svg` | The agency's logo for dark surfaces | Homs Reisen |
 | `flights.webp` | The Umayyad Mosque and the old city, Damascus | [Bernard Gagnon, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Umayyad_Mosque,_Damascus.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped and brightened. This file stays under the same licence. |
-| `taxi.webp` | A yellow taxi by the Hejaz station, Damascus | [Heretiq, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Damascus-Hejaz_station.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped. This file stays under the same licence. |
+| `taxi.webp` | A white BYD Song Plus, photographed in Bukhara | [Nikolai Bulykin, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D1%85%D0%B0%D1%80%D0%B0,_BYD_Song_Plus_%D0%BD%D0%B0_%D0%A0%D1%83%D1%88%D0%BD%D0%BE%D0%B8-%D0%9D%D0%B0%D0%BC%D0%B0%D0%B7%D0%B3%D0%BE%D1%85%D0%B5.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped, number plates blanked. This file stays under the same licence. |
 
 The credits are also on the About page (`m.about.photo`, `m.about.taxiPhoto`) and have to stay while the photos are used.
 

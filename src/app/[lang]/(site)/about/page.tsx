@@ -160,11 +160,11 @@ export default async function AboutPage({ params }: Props) {
         </a>
       </p>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        <a href="https://commons.wikimedia.org/wiki/File:Damascus-Hejaz_station.jpg" className="underline underline-offset-4">
+        <a href="https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D1%85%D0%B0%D1%80%D0%B0,_BYD_Song_Plus_%D0%BD%D0%B0_%D0%A0%D1%83%D1%88%D0%BD%D0%BE%D0%B8-%D0%9D%D0%B0%D0%BC%D0%B0%D0%B7%D0%B3%D0%BE%D1%85%D0%B5.jpg" className="underline underline-offset-4">
           {m.about.taxiPhoto}
         </a>{" "}
-        <a href="https://creativecommons.org/licenses/by-sa/3.0/" dir="ltr" className="underline underline-offset-4">
-          CC BY-SA 3.0
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" dir="ltr" className="underline underline-offset-4">
+          CC BY-SA 4.0
         </a>
       </p>
     </div>

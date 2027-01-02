@@ -12,7 +12,7 @@ const WHATSAPP = "https://wa.me/491629171309"
 // `focus` keeps the subject in view when the photo is cropped to the narrow side of a wide banner.
 const PHOTOS: Record<Offer, { width: number; height: number; focus: string }> = {
   flights: { width: 1080, height: 540, focus: "50% 50%" },
-  taxi: { width: 660, height: 310, focus: "85% 50%" },
+  taxi: { width: 1080, height: 481, focus: "22% 50%" },
 }
 
 /**
