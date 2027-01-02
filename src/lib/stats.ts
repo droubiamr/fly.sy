@@ -482,7 +482,7 @@ export function adRows(visits: readonly Visit[], since: number, until: number): 
     return r
   }
   for (const visit of visits) {
-    for (const v of visit.views) if (v.ad && inside(v.ts, since, until)) row(v.ad).seen++
+    for (const v of visit.views) if (v.ad && inside(v.ts, since, until)) for (const offer of v.ad.split(",")) row(offer).seen++
     for (const e of visit.events) if (e.name === "ad_click" && inside(e.ts, since, until)) row(e.value ?? "").clicks++
   }
   return [...rows.values()].sort((a, b) => b.seen - a.seen)

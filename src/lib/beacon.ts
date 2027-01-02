@@ -123,8 +123,9 @@ export function noteScroll() {
   if (h > 0) current.scroll = Math.max(current.scroll, Math.min(100, Math.round(((scrollY + innerHeight) / h) * 100)))
 }
 
+/** One page can show several ads: they are kept together, as "flights,taxi". */
 export function noteAd(offer: string) {
-  if (current) current.ad = offer
+  if (current) current.ad = [...new Set([...(current.ad?.split(",") ?? []), offer])].sort().join(",")
 }
 
 /** Speed is measured once per page load, so it belongs to the view the load started. */

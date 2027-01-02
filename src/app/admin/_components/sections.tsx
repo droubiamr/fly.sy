@@ -109,7 +109,7 @@ function Ads({ rows }: { rows: ReturnType<typeof adRows> }) {
       <thead className="text-xs text-muted-foreground">
         <tr>
           <th scope="col" className="pb-1.5 text-start font-medium">Ad</th>
-          <th scope="col" className="pb-1.5 text-end font-medium" title="Pages where at least half of the ad was on screen for a second">Seen</th>
+          <th scope="col" className="pb-1.5 text-end font-medium" title="Pages where at least half of the ad was on screen for a second. A page that showed both ads counts once for each.">Seen</th>
           <th scope="col" className="pb-1.5 text-end font-medium">Clicks</th>
           <th scope="col" className="pb-1.5 text-end font-medium">Click rate</th>
         </tr>

@@ -71,8 +71,8 @@ const checkPage = async (loc) => {
   check(!/href="\/(en\/)?ar(\/|")/.test(html), where("no link to an internal /ar path"))
   // The page's own language link points at its twin.
   check(html.includes(`hrefLang="${en ? "ar" : "en"}" lang="${en ? "ar" : "en"}"`), where("language switch present"))
-  // One Homs Reisen ad on every page, marked as paid for, opening WhatsApp with a message typed in.
-  check(count(html, /<a href="https:\/\/wa\.me\/491629171309\?text=[^"]+"[^>]*rel="sponsored noopener"/g) === 1, where("exactly one Homs Reisen ad"))
+  // The two Homs Reisen ads on every page, marked as paid for, opening WhatsApp with a message typed in.
+  check(count(html, /<a href="https:\/\/wa\.me\/491629171309\?text=[^"]+"[^>]*rel="sponsored noopener"/g) === 2 && count(html, /data-ad="flights"/g) === 1 && count(html, /data-ad="taxi"/g) === 1, where("the two Homs Reisen ads, once each"))
   const title = attr(html, /<title>([^<]+)<\/title>/)
   check(Boolean(title), where("has title"))
   check(Boolean(attr(html, /<meta name="description" content="([^"]+)"/)), where("has description"))

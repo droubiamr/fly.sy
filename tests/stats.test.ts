@@ -105,6 +105,8 @@ test("ads, speed and returning visitors", () => {
   const b = view(T, "a", { ad: "visa", lcp: 5000 })
   const visits = s.toVisits([a, b, view(T - 7 * 864e5, "b", { new_visitor: 1 })], [event(b, "ad_click", "visa")])
   assert.deepEqual(s.adRows(visits, 0, DAY.until), [{ offer: "visa", seen: 2, clicks: 1 }])
+  const both = s.toVisits([view(T, "c", { ad: "flights,taxi" }), view(T, "d", { ad: "flights" })], [])
+  assert.deepEqual(s.adRows(both, 0, DAY.until), [{ offer: "flights", seen: 2, clicks: 0 }, { offer: "taxi", seen: 1, clicks: 0 }])
   const lcp = s.speed(visits, 0, DAY.until)[0]
   assert.deepEqual([lcp.p75, lcp.samples, lcp.rating], [4000, 2, "fair"])
   const weeks = s.cohorts(visits, T + 1)

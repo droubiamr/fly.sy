@@ -1,6 +1,6 @@
 # Homs Reisen ad
 
-Used by `src/components/homs-reisen.tsx`.
+Used by `src/components/homs-reisen.tsx`; the swiping is in `src/components/ad-slides.tsx`.
 
 | File | What | From |
 |---|---|---|

@@ -290,12 +290,14 @@ const messages = {
       whatsapp: "واتساب",
       name: "حمص للسياحة والسفر",
       flights: {
+        name: "تذاكر الطيران",
         title: "حاجتك تدوير وخلينا نلاقيلك أنسب طريق!",
         cta: "احجز رحلتك",
         message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز تذكرة طيران.",
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
       taxi: {
+        name: "تاكسي المطار",
         title: "من مطار بيروت لبيتك في الشام ب75€ فقط للسيارة",
         cta: "احجز التاكسي",
         message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز تاكسي من مطار بيروت للشام.",
@@ -674,12 +676,14 @@ const messages = {
       whatsapp: "WhatsApp",
       name: "Homs Reisen",
       flights: {
+        name: "Flight tickets",
         title: "Enough searching. Let us find your best way there!",
         cta: "Book my flight",
         message: "Hello, I found you on fly.sy and I'd like to book a flight.",
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
       taxi: {
+        name: "Airport taxi",
         title: "From Beirut airport to your home in Damascus for only €75 per car",
         cta: "Book my taxi",
         message: "Hello, I found you on fly.sy and I'd like to book a taxi from Beirut airport to Damascus.",
