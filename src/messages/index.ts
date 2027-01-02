@@ -270,8 +270,8 @@ const messages = {
     },
     // The Homs Reisen ad (src/components/homs-reisen.tsx). The figures are on
     // homs-reisen.de (check them there before changing one); the round-the-clock reply is the owner's own commitment (Jan 2027).
-    // The Homs Reisen ads. Written the way the office would say it to someone: a plain question, what we do for you,
-    // a normal button. No slogans. Every claim must stand on homs-reisen.de: see public/homs-reisen/README.md.
+    // The Homs Reisen ads. The Arabic is the agency's own wording, dialect included: keep it. Where each claim comes
+    // from: public/homs-reisen/README.md.
     homs: {
       label: "إعلان",
       rating: "4.9",
@@ -279,20 +279,20 @@ const messages = {
       reply: "نرد عليك على مدار الساعة 24/7",
       name: "حمص للسياحة والسفر",
       flights: {
-        title: "مسافر إلى سوريا؟ احجز معنا",
-        text: "أخبرنا من أين ومتى، ونبحث لك عن سعر مناسب. وإن حصل شيء في رحلتك، فنحن معك.",
+        title: "حاجتك تدوير وخلينا نلاقيلك أنسب طريق!",
+        text: "تذاكر طيران بأنسب الأوقات والأسعار مع خدمة عملاء مميزة.",
         cta: "احجز رحلتك",
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
       visa: {
-        title: "تحتاج إلى تأشيرة؟ نحن نساعدك",
-        text: "املأ الطلب في دقيقتين، ونحن نراجع أوراقك ونتابعه حتى القرار. للسعودية وتركيا ومصر.",
+        title: "لازملك تأشيرة ومتردد كيف تقدم؟",
+        text: "خبرة أكثر من 8 سنوات في مجال التأشيرات. نتولّى استخراج التأشيرة ومعالجتها وأنت مرتاح البال.",
         cta: "اطلب تأشيرتك",
         alt: "جواز سفر وتأشيرة",
       },
       umrah: {
-        title: "ناوي على العمرة؟ سافر معنا",
-        text: "نسافر من ألمانيا في مجموعة، ونرتّب لك التأشيرة والطيران والفندق والمواصلات.",
+        title: "تفرغ للعبادة واترك باقي التفاصيل علينا",
+        text: "تنظيم حملات عمرة من أوروبا وسوريا ضمن نفس الرحلة والأوقات من البداية حتى النهاية.",
         cta: "احجز عمرتك",
         alt: "المسجد النبوي في المدينة المنورة ليلاً",
       },
@@ -657,20 +657,20 @@ const messages = {
       reply: "We reply 24/7",
       name: "Homs Reisen",
       flights: {
-        title: "Flying to Syria? Book with us",
-        text: "Tell us where from and when, and we’ll look for a good fare. If something goes wrong on your trip, we’re here to help.",
+        title: "Enough searching. Let us find your best way there!",
+        text: "Flights at the times and prices that suit you best, with great customer service.",
         cta: "Book my flight",
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
       visa: {
-        title: "Need a visa? We’ll help you get it",
-        text: "Fill in the form in two minutes. We check your papers and follow it until the decision. For Saudi Arabia, Turkey and Egypt.",
+        title: "Need a visa but not sure how to apply?",
+        text: "Over 8 years of experience with visas. We take care of your application while you relax.",
         cta: "Apply for my visa",
         alt: "A passport and a visa",
       },
       umrah: {
-        title: "Going for Umrah? Come with us",
-        text: "We travel from Germany as a group, and arrange your visa, flights, hotel and transfers.",
+        title: "Focus on worship and leave the details to us",
+        text: "Umrah groups from Europe and Syria, on the same trip and the same dates from start to finish.",
         cta: "Book my Umrah",
         alt: "The Prophet's Mosque in Madinah at night",
       },

@@ -18,12 +18,12 @@ The words are in `src/messages/index.ts` under `homs`. Checked on homs-reisen.de
 | Claim | Where it comes from |
 |---|---|
 | 4.9, over 200 reviews | Google rating shown on every service page (214 reviews) |
-| We look for a fare, we help if something goes wrong | `/flights/`, and the Google reviews shown there |
-| Saudi Arabia, Turkey, Egypt | The visas on sale on `/visas/`. The UAE was marked "currently unavailable" |
-| Send your request in two minutes | The visa pages: "send the request, 1-2 minutes" |
-| We check your papers and follow the request | The visa pages |
-| Group trips from Germany with visa, flights, hotel, transfers | The Umrah trip pages, and the footer |
+| Suitable times and fares, great service | The agency's own words, and `/flights/` |
+| Over 8 years with visas | The agency's own words. Its site says "since 2018" |
+| Umrah groups from Europe and Syria on the same trip | The agency's own words. Its trip pages listed German airports only |
 | We reply 24/7 | The agency's own promise. Its site still said "usually the same working day" |
+
+The ads never promise that a visa will be granted: the embassy decides that.
 
 Each button names what its page gives: the booking request form, the visas to apply for, the Umrah trips to book. If one of
 those pages changes, change the ad too.
