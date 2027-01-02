@@ -10,6 +10,7 @@ import { breadcrumbLd, graph, webPageLd } from "@/lib/schema"
 import { localePath } from "@/lib/site"
 import type { Locale } from "@/lib/types"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { HomsReisen } from "@/components/homs-reisen"
 import { JsonLd } from "@/components/json-ld"
 import { Button } from "@/components/ui/button"
 
@@ -85,6 +86,9 @@ export default async function ReportsPage({ params }: Props) {
           })}
         </ul>
       )}
+      <div className="mt-8">
+        <HomsReisen offer="umrah" locale={locale} />
+      </div>
     </div>
   )
 }

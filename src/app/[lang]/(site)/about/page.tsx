@@ -9,6 +9,7 @@ import { localePath } from "@/lib/site"
 import type { Locale } from "@/lib/types"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { HomsReisen } from "@/components/homs-reisen"
 import { JsonLd } from "@/components/json-ld"
 import { LocalTime } from "@/components/local-time"
 import { SourceLink } from "@/components/source-link"
@@ -93,6 +94,8 @@ export default async function AboutPage({ params }: Props) {
         </ul>
       </section>
 
+      <HomsReisen offer="umrah" locale={locale} />
+
       <section>
         <h2 className="mb-2 text-sm font-semibold">{m.about.faq}</h2>
         <dl className="divide-y rounded-2xl border bg-card px-5">
@@ -148,6 +151,14 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <p className="text-xs leading-relaxed text-muted-foreground">{m.about.fine}</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        <a href="https://commons.wikimedia.org/wiki/File:Umayyad_Mosque,_Damascus.jpg" className="underline underline-offset-4">
+          {m.about.photo}
+        </a>{" "}
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" dir="ltr" className="underline underline-offset-4">
+          CC BY-SA 3.0
+        </a>
+      </p>
     </div>
   )
 }

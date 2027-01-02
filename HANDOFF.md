@@ -8,7 +8,7 @@ Start here, then README.md and CONTRIBUTING.md.
 
 - Owner: Amr (GitHub: `droubiamr`, repo `droubiamr/fly.sy`). Trilingual AR/EN/DE.
 - Audience: Syrian diaspora (Germany, Türkiye, Gulf, Lebanon, Jordan) and foreign travellers.
-- **Not** for travel agencies. **Not** official. No government affiliation, sells nothing, takes no commission.
+- **Not** for travel agencies. **Not** official. No government affiliation. The one advertiser is Homs Reisen (see below).
 - Arabic-first (RTL default) at `/`, English at `/en`. German is a planned third language (add it to `LOCALES` in
   `src/lib/site.ts`, `messages`, and the `languages` maps in `src/lib/seo.ts` and `src/app/sitemap.ts`).
 
@@ -125,5 +125,6 @@ Then: `npm install`, `npm run check`, `npm run dev`, open on phone.
 ## Open decisions for Amr
 
 - Whether to name himself publicly on the site or stay behind a studio name + contact channel.
-- Monetization: if affiliate links are ever added, the "no commission" line in the independence notice must change.
+- Monetization: every public page carries one Homs Reisen ad (`src/components/homs-reisen.tsx`, words in `m.homs`), marked "Ad".
+  The About page, its FAQ, `llms.txt` and the README say so; keep them in step if the ads change.
 - Whether admin sign-in should move to passkeys (WebAuthn) as the in-app factor; Access can already require them.

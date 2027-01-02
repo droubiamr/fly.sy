@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight, BookUser, Globe, Landmark, Plane, Radar, Stamp, TowerControl, type LucideIcon } from "lucide-react"
@@ -11,6 +12,7 @@ import type { LinkGroup, Locale, Resource, ResourceLink } from "@/lib/types"
 import type { Messages } from "@/messages"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Flag } from "@/components/flag"
+import { HomsReisen } from "@/components/homs-reisen"
 import { JsonLd } from "@/components/json-ld"
 import { signClass } from "@/components/sign"
 import { StatusStamp } from "@/components/status-stamp"
@@ -94,28 +96,31 @@ export default async function LinksPage({ params }: Props) {
         <AlertDescription>{m.links.warn}</AlertDescription>
       </Alert>
 
-      {all.map(({ group, cards }) => {
+      {all.map(({ group, cards }, i) => {
         const l = group in lede ? lede[group as keyof typeof lede] : null
         return (
-          // scroll-mt clears the sticky header when a section or card is opened by its anchor.
-          <section key={group} id={group} aria-labelledby={`${group}-h`} className="scroll-mt-20">
-            <h2 id={`${group}-h`} className="text-xl font-bold tracking-tight">
-              {m.links.groups[group]}
-            </h2>
-            {l && (
-              <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
-                {l.text}{" "}
-                <Link href={href(l.path)} className="font-semibold text-primary underline-offset-4 hover:underline">
-                  {l.label} {arrow(locale)}
-                </Link>
-              </p>
-            )}
-            <ul className="mt-3 flex flex-col gap-3">
-              {cards.map((r) => (
-                <Card key={r.id} r={r} locale={locale} m={m} />
-              ))}
-            </ul>
-          </section>
+          <Fragment key={group}>
+            {i === 1 && <HomsReisen offer="visa" locale={locale} />}
+            {/* scroll-mt clears the sticky header when a section or card is opened by its anchor. */}
+            <section id={group} aria-labelledby={`${group}-h`} className="scroll-mt-20">
+              <h2 id={`${group}-h`} className="text-xl font-bold tracking-tight">
+                {m.links.groups[group]}
+              </h2>
+              {l && (
+                <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
+                  {l.text}{" "}
+                  <Link href={href(l.path)} className="font-semibold text-primary underline-offset-4 hover:underline">
+                    {l.label} {arrow(locale)}
+                  </Link>
+                </p>
+              )}
+              <ul className="mt-3 flex flex-col gap-3">
+                {cards.map((r) => (
+                  <Card key={r.id} r={r} locale={locale} m={m} />
+                ))}
+              </ul>
+            </section>
+          </Fragment>
         )
       })}
 

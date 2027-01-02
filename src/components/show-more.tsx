@@ -18,7 +18,8 @@ export function ShowMore({
   className,
   itemClassName,
 }: {
-  items: { id: string; node: ReactNode }[]
+  /** `bare` leaves out `itemClassName`, for an item that brings its own frame. */
+  items: { id: string; node: ReactNode; bare?: boolean }[]
   initial: number
   step: number
   label: string
@@ -55,7 +56,7 @@ export function ShowMore({
     <>
       <ul className={className}>
         {items.map((x, i) => (
-          <li key={x.id} id={x.id} hidden={i >= shown} tabIndex={-1} className={itemClassName}>
+          <li key={x.id} id={x.id} hidden={i >= shown} tabIndex={-1} className={x.bare ? undefined : itemClassName}>
             {x.node}
           </li>
         ))}

@@ -4,7 +4,8 @@ An independent, unofficial, open-source answer sheet for getting into Syria, and
 flight, land crossing and paperwork requirement, with the **source**, **confidence level** and **date last checked** on every line —
 plus real experiences from people who actually made the trip.
 
-Not affiliated with any government body, airline or embassy. Sells nothing, takes no commission.
+Not affiliated with any government body, airline or embassy. Its pages carry ads, marked "Ad", for Homs Reisen
+(homs-reisen.de), a travel agency linked to the people behind the site. They change nothing about the data or its order.
 
 ## Stack
 

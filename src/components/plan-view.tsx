@@ -7,6 +7,7 @@ import { localePath } from "@/lib/site"
 import type { Direction, Locale, Mode, OriginDef, Passport } from "@/lib/types"
 import { PassportProvider } from "@/components/passport-state"
 import { AnswerLine, OnlyFor, PassportPlates } from "@/components/passport-ui"
+import { HomsReisen } from "@/components/homs-reisen"
 import { Planner } from "@/components/planner"
 import { Provenance } from "@/components/provenance"
 import { WaySigns, type Lead } from "@/components/way-signs"
@@ -110,6 +111,8 @@ export function PlanView({ locale, country, city: dest, dir, heading }: PlanProp
           <AnswerLine answers={answers} />
           <WaySigns ways={ways} lead={lead} dest={dest} locale={locale} out={out} />
           <p className="text-xs text-muted-foreground">{m.estimates}</p>
+          {/* On the way out the next question is a visa, on the way in a ticket. */}
+          <HomsReisen offer={out ? "visa" : "flights"} locale={locale} />
         </div>
 
         <aside className="flex min-w-0 flex-col gap-6">

@@ -4,6 +4,7 @@ import { DATA } from "@/lib/data"
 import { pageMetadata } from "@/lib/seo"
 import type { Locale } from "@/lib/types"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { HomsReisen } from "@/components/homs-reisen"
 import { ReportForm } from "@/components/report-form"
 
 type Props = { params: Promise<{ lang: Locale }> }
@@ -34,6 +35,9 @@ export default async function NewReportPage({ params }: Props) {
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{m.reports.form.lede}</p>
       <div className="mt-6">
         <ReportForm contactUrl={`mailto:${DATA.meta.contact}`} />
+      </div>
+      <div className="mt-10">
+        <HomsReisen offer="umrah" locale={locale} />
       </div>
     </div>
   )

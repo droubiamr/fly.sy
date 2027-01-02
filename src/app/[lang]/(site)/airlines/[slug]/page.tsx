@@ -22,6 +22,7 @@ import type { Locale } from "@/lib/types"
 import { AirlineLogo } from "@/components/airline-logo"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { CountryTag } from "@/components/country-tag"
+import { HomsReisen } from "@/components/homs-reisen"
 import { JsonLd } from "@/components/json-ld"
 import { LinkBoard } from "@/components/link-board"
 import { OfficialSite } from "@/components/official-site"
@@ -142,6 +143,8 @@ export default async function AirlinePage({ params }: Props) {
           </ul>
         )}
       </section>
+
+      <HomsReisen offer="flights" locale={locale} />
 
       <section aria-labelledby="o-h">
         <h2 id="o-h" className="mb-2 text-[15px] font-semibold">

@@ -24,6 +24,7 @@ import { localePath } from "@/lib/site"
 import type { Locale, Mode, Passport } from "@/lib/types"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { CountryTag } from "@/components/country-tag"
+import { HomsReisen } from "@/components/homs-reisen"
 import { JsonLd } from "@/components/json-ld"
 import { LinkBoard } from "@/components/link-board"
 import { OfficialSite } from "@/components/official-site"
@@ -144,6 +145,8 @@ export function EntryPage(p: EntryParams, kind: Mode) {
           </ul>
         )}
       </section>
+
+      <HomsReisen offer="flights" locale={locale} />
 
       {roads.length > 0 && (
         <section aria-labelledby="roads-h">

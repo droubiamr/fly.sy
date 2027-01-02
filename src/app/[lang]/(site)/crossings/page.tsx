@@ -9,6 +9,7 @@ import { localePath } from "@/lib/site"
 import type { Locale } from "@/lib/types"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { CountryTag } from "@/components/country-tag"
+import { HomsReisen } from "@/components/homs-reisen"
 import { JsonLd } from "@/components/json-ld"
 import { Provenance } from "@/components/provenance"
 import { StatusStamp } from "@/components/status-stamp"
@@ -65,6 +66,9 @@ export default async function CrossingsPage({ params }: Props) {
           <Card key={id} id={id} e={e} />
         ))}
       </ul>
+      <div className="mt-8">
+        <HomsReisen offer="flights" locale={locale} />
+      </div>
       <section id="airports" aria-labelledby="ap-h" className="mt-8">
         <h2 id="ap-h" className="text-xl font-bold tracking-tight">
           {m.crossings.airports}

@@ -222,7 +222,7 @@ const messages = {
       lede: "كل سطر يحمل مصدره ودرجة ثقته وتاريخ مراجعته. حين لا نجد مصدراً موثوقاً نقول ذلك بدل أن نملأ الفراغ بتخمين.",
       what: "ما هو fly.sy",
       whatText:
-        "fly.sy يجيب عن سؤالين: كيف أصل إلى سوريا اليوم، وكيف أسافر منها إلى بلد آخر؟ الرحلات الجوية، المعابر البرية، والأوراق المطلوبة، للسوريين في الخارج وفي الداخل وللزوار الأجانب. مستقل، غير رسمي، لا يبيع شيئاً ولا يأخذ عمولة، ولا يتبع أي جهة حكومية أو شركة طيران أو سفارة.",
+        "fly.sy يجيب عن سؤالين: كيف أصل إلى سوريا اليوم، وكيف أسافر منها إلى بلد آخر؟ الرحلات الجوية، المعابر البرية، والأوراق المطلوبة، للسوريين في الخارج وفي الداخل وللزوار الأجانب. مستقل، غير رسمي، ولا يتبع أي جهة حكومية أو شركة طيران أو سفارة. تظهر في صفحاته إعلانات لحمص للسياحة والسفر، وهي وكالة سفر مرتبطة بالقائمين على الموقع. كل إعلان مكتوب عليه «إعلان»، ولا يغيّر شيئاً في الطرق ولا في ترتيبها أو حالتها.",
       levels: "درجات الثقة",
       lv: {
         verified: "من جهة رسمية أو من المشغّل نفسه، أو من تتبع الرحلات التي طارت فعلاً، أو تجربة مسافر تم التحقق منها.",
@@ -256,7 +256,7 @@ const messages = {
         },
         {
           q: "من يقف خلف fly.sy؟",
-          a: "مشروع مستقل من سوريين في المهجر. لا جهة حكومية ولا شركة طيران ولا وكالة سفر، ولا عمولة على أي شيء.",
+          a: "مشروع مستقل من سوريين في المهجر، لا جهة حكومية ولا شركة طيران. والقائمون عليه مرتبطون بوكالة السفر «حمص للسياحة والسفر»، وإعلاناتها في الموقع مكتوب عليها «إعلان».",
         },
       ],
       sources: "المصادر",
@@ -265,7 +265,31 @@ const messages = {
       join: "حابب تبني fly.sy معنا؟",
       joinText:
         "إذا عندك خبرة برمجية backend أو تصميمية frontend وتقدر تفيد الموقع من خبراتك، حط إيدك بإيدنا وخلينا نزبط الموقع بشكل يليق بسوريا والسوريين وزوارها الأعزاء من كل أنحاء العالم!",
+      photo: "صورة دمشق في إعلان حمص للسياحة والسفر: برنار غانيون، ويكيميديا كومنز، بعد قصّها وتفتيحها. الرخصة:",
       fine: "هذا الموقع نقطة انطلاق للتحقق لا بديل عنه. الوضع يتغير بسرعة، والقواعد تُطبَّق أحياناً بشكل مختلف من موظف لآخر، وقد تكون معلومة صحيحة يوم مراجعتها وخاطئة اليوم. أكّد كل شيء مع شركة الطيران أو السفارة، ولا تشترِ تذكرة غير قابلة للاسترداد قبل أن تتأكد من أوراقك.",
+    },
+    // The Homs Reisen ad (src/components/homs-reisen.tsx). Every claim is on homs-reisen.de: check it there before changing one.
+    homs: {
+      label: "إعلان",
+      name: "حمص للسياحة والسفر",
+      flights: {
+        title: "احجز تذكرتك إلى دمشق أو حلب",
+        text: "نقارن لك عروض شركات الطيران، ونرد عليك عادةً في يوم العمل نفسه. مكتب سفريات في برلين منذ 2018.",
+        cta: "اطلب عرضاً",
+        alt: "الجامع الأموي والمدينة القديمة في دمشق",
+      },
+      visa: {
+        title: "رحلتك القادمة تحتاج تأشيرة؟",
+        text: "نساعدك في طلب التأشيرة إلى أكثر من 50 دولة، ومنها تأشيرة العمرة. بالعربية والألمانية.",
+        cta: "اطلب تأشيرتك",
+        alt: "جواز سفر وتأشيرة",
+      },
+      umrah: {
+        title: "رحلات عمرة من ألمانيا",
+        text: "من عدة مطارات ألمانية إلى مكة المكرمة والمدينة المنورة. وثق بنا أكثر من 5800 مسافر منذ 2018.",
+        cta: "شاهد الرحلات",
+        alt: "المسجد النبوي في المدينة المنورة ليلاً",
+      },
     },
     disclaimer: {
       title: "قبل أن تخطط",
@@ -574,7 +598,7 @@ const messages = {
       lede: "Every line carries its source, its confidence level and the date it was reviewed. Where we can't find a dependable source, we say so instead of filling the gap with a guess.",
       what: "What fly.sy is",
       whatText:
-        "fly.sy answers two questions: how do I get into Syria today, and how do I get from Syria to another country? Flights, land crossings and the paperwork, for Syrians abroad and at home and for foreign visitors. It is independent and unofficial, sells nothing, takes no commission, and is not part of any government body, airline or embassy.",
+        "fly.sy answers two questions: how do I get into Syria today, and how do I get from Syria to another country? Flights, land crossings and the paperwork, for Syrians abroad and at home and for foreign visitors. It is independent and unofficial, and not part of any government body, airline or embassy. Its pages carry ads for Homs Reisen, a travel agency linked to the people behind this site. Each one is marked \"Ad\" and changes nothing about the routes, their order or their status.",
       levels: "Confidence levels",
       lv: {
         verified: "From an official body, the operator itself, tracking of the flights actually flown, or a checked traveller report.",
@@ -608,7 +632,7 @@ const messages = {
         },
         {
           q: "Who is behind fly.sy?",
-          a: "An independent project by Syrians in the diaspora. No government body, no airline, no travel agency, and no commission on anything.",
+          a: "An independent project by Syrians in the diaspora, not a government body or an airline. The people behind it are linked to the travel agency Homs Reisen, whose ads on this site are marked \"Ad\".",
         },
       ],
       sources: "Sources",
@@ -617,7 +641,30 @@ const messages = {
       join: "Want to build fly.sy with us?",
       joinText:
         "If you have backend or frontend design experience and can help the site with your skills, join hands with us and let's make it worthy of Syria, Syrians, and their dear visitors from all over the world!",
+      photo: "Photo of Damascus in the Homs Reisen ad: Bernard Gagnon, Wikimedia Commons, cropped and brightened. Licence:",
       fine: "This site is a starting point for checking, not a substitute for it. Things change fast, rules are applied differently by different officials, and a line that was right when we checked it may be wrong today. Confirm everything with the airline or the embassy, and don't buy a non-refundable ticket before your paperwork is settled.",
+    },
+    homs: {
+      label: "Ad",
+      name: "Homs Reisen",
+      flights: {
+        title: "Book your flight to Damascus or Aleppo",
+        text: "We compare the airlines' offers for you and usually reply the same working day. A Berlin travel agency since 2018.",
+        cta: "Ask for an offer",
+        alt: "The Umayyad Mosque and the old city of Damascus",
+      },
+      visa: {
+        title: "Need a visa for your next trip?",
+        text: "We help you apply for visas to more than 50 countries, the Umrah visa included. In Arabic and German.",
+        cta: "Ask about a visa",
+        alt: "A passport and a visa",
+      },
+      umrah: {
+        title: "Umrah trips from Germany",
+        text: "From several German airports to Makkah and Madinah. More than 5,800 travellers have trusted us since 2018.",
+        cta: "See the trips",
+        alt: "The Prophet's Mosque in Madinah at night",
+      },
     },
     disclaimer: {
       title: "Before you plan",

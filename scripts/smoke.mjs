@@ -71,6 +71,8 @@ const checkPage = async (loc) => {
   check(!/href="\/(en\/)?ar(\/|")/.test(html), where("no link to an internal /ar path"))
   // The page's own language link points at its twin.
   check(html.includes(`hrefLang="${en ? "ar" : "en"}" lang="${en ? "ar" : "en"}"`), where("language switch present"))
+  // One Homs Reisen ad on every page, marked as paid for.
+  check(count(html, /<a href="https:\/\/homs-reisen\.de\/[^"]*"[^>]*rel="sponsored noopener"/g) === 1, where("exactly one Homs Reisen ad"))
   const title = attr(html, /<title>([^<]+)<\/title>/)
   check(Boolean(title), where("has title"))
   check(Boolean(attr(html, /<meta name="description" content="([^"]+)"/)), where("has description"))
@@ -120,6 +122,11 @@ for (const path of ["/nope", "/en/nope", "/crossings/nope", "/en/from/mars/to/da
   check(r.status === 404, `${path} is 404 (got ${r.status})`)
   check(html.includes("Page not found") && html.includes("الصفحة غير موجودة"), `${path} shows the bilingual 404`)
   check(html.includes('name="robots" content="noindex'), `${path} 404 is noindex`)
+}
+
+for (const file of ["logo.svg", "flights.webp", "visa.webp", "umrah.webp"]) {
+  const r = await get(`${ORIGIN}/homs-reisen/${file}`)
+  check(r.ok && r.headers.get("content-type")?.startsWith("image/"), `/homs-reisen/${file} is served as an image`)
 }
 
 const hdr = await get(ORIGIN + "/")

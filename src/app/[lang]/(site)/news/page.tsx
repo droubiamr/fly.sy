@@ -11,6 +11,7 @@ import { localePath } from "@/lib/site"
 import { fmt } from "@/lib/text"
 import type { Locale } from "@/lib/types"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { HomsReisen } from "@/components/homs-reisen"
 import { JsonLd } from "@/components/json-ld"
 import { ShowMore } from "@/components/show-more"
 import { SourceLink } from "@/components/source-link"
@@ -117,6 +118,10 @@ export default async function NewsPage({ params }: Props) {
     )
   }
 
+  const items: { id: string; node: React.ReactNode; bare?: boolean }[] = DATA.news.map((n, index) => ({ id: n.id, node: card(n, index) }))
+  // Between the third and fourth story; the first batch is one longer to make room for it.
+  items.splice(3, 0, { id: "homs-reisen", node: <HomsReisen offer="umrah" locale={locale} />, bare: true })
+
   return (
     <div>
       <JsonLd data={graph(breadcrumbLd(locale, crumbs), webPageLd(locale, { path: "/news", name: m.news.title, description: m.seo.news.description }))} />
@@ -125,8 +130,8 @@ export default async function NewsPage({ params }: Props) {
       <p className="mt-2 mb-4 max-w-prose text-sm leading-relaxed text-muted-foreground">{m.news.lede}</p>
       {DATA.news.length === 0 && <p className="text-sm text-muted-foreground">{m.news.empty}</p>}
       <ShowMore
-        items={DATA.news.map((n, index) => ({ id: n.id, node: card(n, index) }))}
-        initial={FIRST}
+        items={items}
+        initial={FIRST + 1}
         step={BATCH}
         label={m.news.more}
         className="flex flex-col gap-2.5"
