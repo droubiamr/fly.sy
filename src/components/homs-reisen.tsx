@@ -35,6 +35,7 @@ export function HomsReisen({ offer, locale }: { offer: Offer; locale: Locale }) 
       <a
         href={`${WHATSAPP}?text=${encodeURIComponent(copy.message)}`}
         target="_blank"
+        data-ad={offer}
         rel="sponsored noopener"
         className="group grid rounded-[10px] bg-[#005aaa] p-3 text-white shadow-[inset_0_0_0_4px_#005aaa,inset_0_0_0_6px_#fff] outline-offset-2 focus-visible:outline-3 focus-visible:outline-ring @md:grid-cols-[minmax(0,1fr)_40%]"
       >

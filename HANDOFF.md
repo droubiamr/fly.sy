@@ -54,7 +54,7 @@ src/app/[lang]/(site)/ routes: / (plan), /from/[origin]/to/[city] (?p=passport),
 src/app/               sitemap.ts, robots.ts, manifest.ts, icons; src/proxy.ts maps / → /ar internally
 src/components/        app-shell, bottom-nav, disclaimer (no-liability popup, once per browser), planner, world-map, flag,
                        route-card, status-stamp, provenance, report-form, ui/ (shadcn)
-migrations/            D1 schema: 0001 reports + page_views, 0002 admin sessions, sign-in log, TOTP replay guard
+migrations/            D1 schema: 0001 reports + page_views, 0002 admin sessions, sign-in log, TOTP replay guard, 0003 visits, events, bot counts
 src/app/admin/         admin dashboard (own root layout, English): /admin traffic, /admin/experiences, /admin/security, /admin/login
 src/app/api/track/     page-view endpoint; src/components/visit-tracker.tsx posts to it on every navigation
 tests/plan.test.ts     planner + data integrity tests; tests/analytics.test.ts tracking helpers + admin session tokens

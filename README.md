@@ -87,12 +87,13 @@ npm run dev
 | `src/proxy.ts` | Rewrites `/` → `/ar` internally; `/en` passes through. Old `?from=&to=` links redirect to their page. |
 | `scripts/smoke.mjs` | Walks the built site like a crawler: status, canonical, hreflang, JSON-LD, redirects, 404s. |
 | `worker.ts`, `scripts/static-pages.mjs` | The Worker's front door: serves prerendered pages and page views without starting Next (Workers Free CPU limit). |
-| `migrations/` | D1 schema: reports and page views (`0001`), admin sessions and the sign-in log (`0002`). |
+| `migrations/` | D1 schema: reports and page views (`0001`), admin sessions and the sign-in log (`0002`), visits, events and bot counts (`0003`). |
 | `src/lib/db.ts` | The D1 binding (`DB`), typed. |
 | `src/lib/admin-auth.ts`, `src/lib/auth-crypto.ts`, `src/app/admin/actions.ts` | Admin sign-in: Access check, sessions, password hashing, TOTP, lockout. |
 | `src/app/admin/` | The admin dashboard: traffic at `/admin`, report moderation at `/admin/experiences`. Its own root layout, English. |
-| `src/app/api/track/route.ts`, `src/components/visit-tracker.tsx` | Page-view tracking: the component posts each navigation, the route stores it. |
-| `src/lib/analytics.ts` | Pure helpers behind tracking and the dashboard (path, source, country, ranges). Tested in `tests/`. |
+| `src/app/api/track/route.ts`, `src/components/visit-tracker.tsx` | Page-view tracking: the component watches the page, `src/lib/beacon.ts` sends, `src/lib/track.ts` stores. |
+| `src/lib/analytics.ts` | Pure helpers behind tracking (path, source, country, bot names). Tested in `tests/`. |
+| `src/lib/stats.ts`, `src/lib/stats-query.ts` | The dashboard's figures, worked out in the browser, and the query that feeds them. |
 
 ## Updating data (the weekly job)
 
@@ -164,19 +165,38 @@ New schema changes go in a new file in `migrations/` (`npx wrangler d1 migration
 
 ## Visitor analytics
 
-First-party only: no third-party script. Every navigation posts `{ path, referrer, utm_source }` to `/api/track`,
-which writes one row to `page_views`:
+First-party only: no third-party script, no other service. The browser side is `src/lib/beacon.ts`, the Worker side
+`src/lib/track.ts`. Every page someone sees posts twice to `/api/track`: once when it is first on screen, and once
+when it is left.
 
-- path, language, time, and the source (`utm_source`, else the referring host);
-- IP address (`CF-Connecting-IP`), and Cloudflare's country, region, city and network (ASN and its name);
-- the full user agent, plus device type, browser and OS parsed from it;
-- `fsy_vid`: a random UUID in an httpOnly first-party cookie (400 days) that recognises returning browsers.
-  Browsers that send Global Privacy Control get no cookie; their views are still recorded.
+| Stored | What |
+|---|---|
+| `page_views` | Path, time and how the page was opened; the source (`utm_*` tags, else the referring site or page, else the app whose built-in browser it is); IP address, country, region, city and network from Cloudflare; device, browser, system, screen, language, time zone; then time in use, how far down it was read, whether the Homs Reisen ad came into view, and Core Web Vitals. |
+| `events` | Links out, ad clicks, WhatsApp, email and phone links, searches (and searches with nothing chosen), passport chosen, experience sent, script errors. |
+| `page_loads` | Pages the Worker sent, per day, by bot name or `browser`. The yardstick for the rest. |
 
-Bots, headless browsers and your own visits while signed in to `/admin` are not recorded. The dashboard at
-`/admin` shows it all for 24 hours to 90 days; click an IP or a visitor id to narrow every figure to it.
+Cookies: `fsy_vid`, a random UUID (httpOnly, 400 days) that recognises a returning browser, and `fsy_own`, set when
+the dashboard is opened, which keeps the owner's own visits out of the count. Browsers that send Global Privacy Control
+get no `fsy_vid`; their views count, without a visitor.
+
+What the figures mean (`src/lib/stats.ts`, tested in `tests/stats.test.ts`):
+
+- **Visitor**: one browser, by cookie. **Visit**: a visitor's pages with no gap over 30 minutes, reading time included.
+- **Page view**: a page that was really on screen. A tab opened in the background counts when it is looked at.
+- **Time**: on screen and in use; it stops two minutes after the last touch. Shown as a median.
+- **Left at once**: one page, under ten seconds, nothing clicked.
+- Filters pick whole visits: "Visited /news" shows everything those visits did. Times are on the reader's clock.
+- Not counted: bots, headless browsers, prefetches, and the owner.
+
+The database does no counting. D1 bills every row a query touches, again for each `group by`, and on the free plan
+stops answering (experiences and sign-in too) after 5 million rows read or 100,000 written in a day. So
+`/admin/stats` hands over the raw rows, one read each, and the owner's browser does the sums; a filter or a shorter
+period reads nothing. Writing costs about six rows per page view and more for clicks, so roughly 15,000 page views a
+day fit in the free plan. `TRACK_LIMITER` in `wrangler.jsonc` stops one address from using that up.
+
 Nothing is deleted automatically: to keep 13 months, run
-`delete from page_views where ts < (unixepoch('now', '-13 months') * 1000)` from a scheduled job.
+`delete from page_views where ts < (unixepoch('now', '-13 months') * 1000)` (and the same for `events`) from a
+scheduled job.
 
 ## Admin sign-in
 

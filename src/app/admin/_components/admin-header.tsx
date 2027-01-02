@@ -12,7 +12,7 @@ const TABS = [
 export function AdminHeader({ active, pending }: { active: (typeof TABS)[number]["key"]; pending: number }) {
   return (
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-lg">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6">
         <Link href="/admin" dir="ltr" className="me-2 text-[19px] font-bold tracking-tight">
           fly<span className="text-primary">.sy</span>
           <span className="ms-2 align-middle text-xs font-medium tracking-wide text-muted-foreground">admin</span>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { trackEvent } from "@/lib/beacon"
 import type { Passport } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { useMessages } from "@/components/messages-provider"
@@ -27,7 +28,11 @@ export function PassportPlates() {
       <ToggleGroup
         type="single"
         value={passport}
-        onValueChange={(v) => v && setPassport(v as Passport)}
+        onValueChange={(v) => {
+          if (!v) return
+          setPassport(v as Passport)
+          trackEvent("passport", v)
+        }}
         aria-labelledby="pp-label"
         spacing={1.5}
         className="grid w-full grid-cols-[0.8fr_1.3fr_1.1fr]"
