@@ -1,9 +1,11 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { useActionState, useEffect, useState } from "react"
+import { CircleAlert } from "lucide-react"
+import { startTransition, useActionState, useEffect, useState } from "react"
 import { DATA } from "@/lib/data"
 import { trackEvent } from "@/lib/beacon"
+import { checkReport, CONTACT_MAX, NOTE_MAX, type ReportField, type ReportValues } from "@/lib/report-check"
 import type { Passport } from "@/lib/types"
 import { submitReport, type SubmitState } from "@/app/[lang]/(site)/reports/actions"
 import { useLocale, useMessages } from "@/components/messages-provider"
@@ -17,13 +19,57 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 
 const PASSPORTS: Passport[] = ["sy", "voa", "res"]
 
+const EMPTY: ReportValues = { travelled_on: "", wait_minutes: "", note: "", contact: "", consent: false }
+
+/** A lost connection is an answer like any other: the form stays as it is, with a message. */
+async function send(prev: SubmitState, form: FormData): Promise<SubmitState> {
+  try {
+    return await submitReport(prev, form)
+  } catch {
+    return { ok: false, error: "generic" }
+  }
+}
+
+/** A thick red line around a field that needs attention. */
+const marked = "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive dark:aria-invalid:ring-destructive"
+
 export function ReportForm({ contactUrl }: { contactUrl: string }) {
   const locale = useLocale()
   const m = useMessages()
   const f = m.reports.form
-  const [state, action, pending] = useActionState<SubmitState, FormData>(submitReport, null)
+  const [state, action, pending] = useActionState<SubmitState, FormData>(send, null)
   const [entry, setEntry] = useState<string>("JDE")
   const [passport, setPassport] = useState<Passport>("sy")
+
+  const [values, setValues] = useState(EMPTY)
+  // Fields are marked from the first try on, and each mark goes as soon as its field is right.
+  const [tried, setTried] = useState(false)
+  const problems = tried ? checkReport(values) : {}
+  const set = <K extends ReportField>(k: K, v: ReportValues[K]) => setValues((old) => ({ ...old, [k]: v }))
+  /** What ties a field to its message, for the eye and for a screen reader. */
+  const mark = (k: ReportField) => ({ "aria-invalid": Boolean(problems[k]), "aria-describedby": problems[k] ? `${k}-problem` : undefined })
+  const problem = (k: ReportField) =>
+    problems[k] && (
+      <p id={`${k}-problem`} className="flex items-start gap-1.5 text-[13px] leading-snug font-medium text-destructive">
+        <CircleAlert className="mt-px size-4 shrink-0" aria-hidden="true" />
+        {f.problems[problems[k]]}
+      </p>
+    )
+
+  // Sent by hand and not by the form's own action: React empties a form once its action is done, whatever the answer.
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setTried(true)
+    const first = Object.keys(checkReport(values))[0]
+    if (first) {
+      const field = document.getElementById(first)
+      field?.focus({ preventScroll: true })
+      field?.scrollIntoView({ block: "center", behavior: "smooth" })
+      return
+    }
+    const form = new FormData(e.currentTarget)
+    startTransition(() => action(form))
+  }
 
   const sent = state?.ok === true
   useEffect(() => {
@@ -41,10 +87,13 @@ export function ReportForm({ contactUrl }: { contactUrl: string }) {
   // No database behind this deployment: say so with the contact link instead of a generic error.
   const notConfigured = state?.ok === false && state.error === "notConfigured"
   const errorText =
-    state && !state.ok && !notConfigured ? (state.error === "invalid" ? f.errorInvalid : f.errorGeneric) : null
+    Object.keys(problems).length > 0 ? f.errorInvalid
+    : pending || !state || state.ok || notConfigured ? null
+    : state.error === "invalid" ? f.errorInvalid
+    : f.errorGeneric
 
   return (
-    <form action={action} className="flex flex-col gap-6" noValidate>
+    <form action={action} onSubmit={onSubmit} className="flex flex-col gap-6" noValidate>
       {notConfigured && (
         <Alert>
           <AlertDescription>
@@ -83,11 +132,33 @@ export function ReportForm({ contactUrl }: { contactUrl: string }) {
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-2">
           <Label htmlFor="travelled_on">{f.date}</Label>
-          <Input id="travelled_on" name="travelled_on" type="date" required className="h-11 rounded-[10px]" />
+          <Input
+            id="travelled_on"
+            name="travelled_on"
+            type="date"
+            required
+            value={values.travelled_on}
+            onChange={(e) => set("travelled_on", e.target.value)}
+            {...mark("travelled_on")}
+            className={cn("h-11 rounded-[10px]", marked)}
+          />
+          {problem("travelled_on")}
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="wait_minutes">{f.wait}</Label>
-          <Input id="wait_minutes" name="wait_minutes" type="number" inputMode="numeric" min={0} max={4320} className="h-11 rounded-[10px]" />
+          {/* Not type="number": that one hides what was typed when it is not a number, Arabic digits included. */}
+          <Input
+            id="wait_minutes"
+            name="wait_minutes"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            value={values.wait_minutes}
+            onChange={(e) => set("wait_minutes", e.target.value)}
+            {...mark("wait_minutes")}
+            className={cn("h-11 rounded-[10px]", marked)}
+          />
+          {problem("wait_minutes")}
         </div>
       </div>
 
@@ -109,7 +180,18 @@ export function ReportForm({ contactUrl }: { contactUrl: string }) {
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="note">{f.note}</Label>
-        <Textarea id="note" name="note" required minLength={10} maxLength={1000} rows={4} className="rounded-[10px] text-base leading-relaxed" />
+        <Textarea
+          id="note"
+          name="note"
+          required
+          maxLength={NOTE_MAX}
+          rows={4}
+          value={values.note}
+          onChange={(e) => set("note", e.target.value)}
+          {...mark("note")}
+          className={cn("rounded-[10px] text-base leading-relaxed", marked)}
+        />
+        {problem("note")}
       </div>
 
       <div className="flex flex-col gap-2">
@@ -123,16 +205,37 @@ export function ReportForm({ contactUrl }: { contactUrl: string }) {
           autoCorrect="off"
           spellCheck={false}
           enterKeyHint="done"
-          maxLength={200}
-          className="h-11 rounded-[10px]"
+          maxLength={CONTACT_MAX}
+          value={values.contact}
+          onChange={(e) => set("contact", e.target.value)}
+          {...mark("contact")}
+          className={cn("h-11 rounded-[10px]", marked)}
         />
+        {problem("contact")}
       </div>
 
-      <div className="flex items-start gap-3 text-[13px] leading-relaxed text-muted-foreground">
-        <input id="consent" name="consent" type="checkbox" required className="mt-0.5 size-6 shrink-0 accent-primary" />
-        <Label htmlFor="consent" className="font-normal leading-relaxed">
-          {f.consent}
-        </Label>
+      <div className="flex flex-col gap-2">
+        <div
+          className={cn(
+            "flex items-start gap-3 text-[13px] leading-relaxed text-muted-foreground",
+            problems.consent && "-m-2.5 mb-0 rounded-[10px] p-2.5 ring-2 ring-destructive",
+          )}
+        >
+          <input
+            id="consent"
+            name="consent"
+            type="checkbox"
+            required
+            checked={values.consent}
+            onChange={(e) => set("consent", e.target.checked)}
+            {...mark("consent")}
+            className="mt-0.5 size-6 shrink-0 accent-primary"
+          />
+          <Label htmlFor="consent" className="font-normal leading-relaxed">
+            {f.consent}
+          </Label>
+        </div>
+        {problem("consent")}
       </div>
 
       {errorText && (

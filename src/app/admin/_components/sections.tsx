@@ -10,7 +10,7 @@ import type { Stats } from "./use-stats"
 
 // ——— What people do ———
 
-const PASSPORT: Record<string, string> = { sy: "Syrian", voa: "Visa on arrival", res: "Residence permit" }
+const PASSPORT: Record<string, string> = { sy: "Syrian", voa: "Visa on arrival", res: "Pre-approval" }
 const eventValue = (e: EventRow) =>
   e.name === "passport" ? (PASSPORT[e.value] ?? e.value) : e.name === "ad_click" ? offerName(e.value) : e.name === "link" ? pathName(e.value) : e.value
 const offerName = (o: string) => ({ flights: "Flights", visa: "Visa", umrah: "Umrah" })[o] ?? (o || "Unknown")
