@@ -22,5 +22,7 @@ The words are in `src/messages/index.ts` under `homs`. Checked on homs-reisen.de
 
 The ads never promise that a visa will be granted: the embassy decides that.
 
-Each button names what its page gives: the booking request form, the visas to apply for, the Umrah trips to book. If one of
-those pages changes, change the ad too.
+## Where a click goes
+
+To the agency's WhatsApp (the number on homs-reisen.de), with a message for that service already typed: `message` under
+`homs`. It names fly.sy, which is how the agency sees that a customer came from here.
