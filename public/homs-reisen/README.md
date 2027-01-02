@@ -17,7 +17,7 @@ The words are in `src/messages/index.ts` under `homs`. Checked on homs-reisen.de
 | Claim | Where it comes from |
 |---|---|
 | 4.9 on Google | Google rating shown on every service page (214 reviews) |
-| Beirut airport to Damascus for €75 | The agency's own price, given on 2027-01-02. If it changes, change the ad the same day |
+| Beirut airport to Damascus for €75 per car | The agency's own price, given on 2027-01-02. If it changes, change the ad the same day |
 | We reply 24/7 | The agency's own promise. Its site still said "usually the same working day" |
 
 ## Where a click goes

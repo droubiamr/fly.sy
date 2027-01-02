@@ -296,7 +296,7 @@ const messages = {
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
       taxi: {
-        title: "من مطار بيروت لبيتك في الشام ب75€ فقط",
+        title: "من مطار بيروت لبيتك في الشام ب75€ فقط للسيارة",
         cta: "احجز التاكسي",
         message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز تاكسي من مطار بيروت للشام.",
         alt: "سيارة BYD بيضاء حديثة",
@@ -680,7 +680,7 @@ const messages = {
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
       taxi: {
-        title: "From Beirut airport to your home in Damascus for only €75",
+        title: "From Beirut airport to your home in Damascus for only €75 per car",
         cta: "Book my taxi",
         message: "Hello, I found you on fly.sy and I'd like to book a taxi from Beirut airport to Damascus.",
         alt: "A modern white BYD car",
