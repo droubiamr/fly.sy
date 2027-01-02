@@ -270,9 +270,8 @@ const messages = {
     },
     // The Homs Reisen ad (src/components/homs-reisen.tsx). The figures are on
     // homs-reisen.de (check them there before changing one); the round-the-clock reply is the owner's own commitment (Jan 2027).
-    // The Homs Reisen ads. Each title speaks to one worry, the text answers it, and the button names what the page
-    // behind it really gives. Every claim must stand on homs-reisen.de or in its Google reviews: see
-    // public/homs-reisen/README.md before changing one.
+    // The Homs Reisen ads. Written the way the office would say it to someone: a plain question, what we do for you,
+    // a normal button. No slogans. Every claim must stand on homs-reisen.de: see public/homs-reisen/README.md.
     homs: {
       label: "إعلان",
       rating: "4.9",
@@ -280,21 +279,21 @@ const messages = {
       reply: "نرد عليك على مدار الساعة 24/7",
       name: "حمص للسياحة والسفر",
       flights: {
-        title: "«قلت بقلبي خلصانة، راحت التذكرة وخلص»",
-        text: "كتبها على Google مسافر فاتته الطائرة، فتابعنا مع شركة الطيران حتى وصله تعويض. نقارن لك الأسعار قبل الدفع، ونبقى معك بعده.",
-        cta: "اطلب سعر رحلتك",
+        title: "مسافر إلى سوريا؟ احجز معنا",
+        text: "أخبرنا من أين ومتى، ونبحث لك عن سعر مناسب. وإن حصل شيء في رحلتك، فنحن معك.",
+        cta: "احجز رحلتك",
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
       visa: {
-        title: "تخاف أن تضيع تأشيرتك بسبب ورقة ناقصة؟",
-        text: "السعودية أو تركيا أو مصر: أرسل طلبك في دقيقتين، ونحن نراجع أوراقك ونتابعه حتى القرار. أكثر من 3300 تأشيرة صدرت لمسافرينا.",
-        cta: "اختر تأشيرتك",
+        title: "تحتاج إلى تأشيرة؟ نحن نساعدك",
+        text: "املأ الطلب في دقيقتين، ونحن نراجع أوراقك ونتابعه حتى القرار. للسعودية وتركيا ومصر.",
+        cta: "اطلب تأشيرتك",
         alt: "جواز سفر وتأشيرة",
       },
       umrah: {
-        title: "كم مرة قلت: السنة القادمة أعتمر؟",
-        text: "من ألمانيا نرتّب لك التأشيرة والطيران والفندق والمواصلات، فلا يبقى عليك إلا العبادة. خدمنا أكثر من 5800 أخ وأخت منذ 2018.",
-        cta: "اختر موعد عمرتك",
+        title: "ناوي على العمرة؟ سافر معنا",
+        text: "نسافر من ألمانيا في مجموعة، ونرتّب لك التأشيرة والطيران والفندق والمواصلات.",
+        cta: "احجز عمرتك",
         alt: "المسجد النبوي في المدينة المنورة ليلاً",
       },
     },
@@ -655,24 +654,24 @@ const messages = {
       label: "Ad",
       rating: "4.9",
       reviews: "200+ Google reviews",
-      reply: "We reply around the clock, 24/7",
+      reply: "We reply 24/7",
       name: "Homs Reisen",
       flights: {
-        title: "“I thought: that’s it, the ticket is gone”",
-        text: "A traveller who missed a flight wrote this on Google. We stayed on the airline until compensation came. We compare fares before you pay, and stay with you after.",
-        cta: "Get my fare",
+        title: "Flying to Syria? Book with us",
+        text: "Tell us where from and when, and we’ll look for a good fare. If something goes wrong on your trip, we’re here to help.",
+        cta: "Book my flight",
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
       visa: {
-        title: "Worried one missing paper will cost you the visa?",
-        text: "Saudi Arabia, Turkey or Egypt: send your request in two minutes. We check your papers and follow it until the decision. Over 3,300 visas issued to our travellers.",
-        cta: "Choose my visa",
+        title: "Need a visa? We’ll help you get it",
+        text: "Fill in the form in two minutes. We check your papers and follow it until the decision. For Saudi Arabia, Turkey and Egypt.",
+        cta: "Apply for my visa",
         alt: "A passport and a visa",
       },
       umrah: {
-        title: "How many times have you said “Umrah, next year”?",
-        text: "From Germany, we arrange your visa, flights, hotel and transfers, so all that is left for you is worship. Over 5,800 travellers served since 2018.",
-        cta: "Choose my dates",
+        title: "Going for Umrah? Come with us",
+        text: "We travel from Germany as a group, and arrange your visa, flights, hotel and transfers.",
+        cta: "Book my Umrah",
         alt: "The Prophet's Mosque in Madinah at night",
       },
     },
