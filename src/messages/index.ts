@@ -268,29 +268,32 @@ const messages = {
       photo: "صورة دمشق في إعلان حمص للسياحة والسفر: برنار غانيون، ويكيميديا كومنز، بعد قصّها وتفتيحها. الرخصة:",
       fine: "هذا الموقع نقطة انطلاق للتحقق لا بديل عنه. الوضع يتغير بسرعة، والقواعد تُطبَّق أحياناً بشكل مختلف من موظف لآخر، وقد تكون معلومة صحيحة يوم مراجعتها وخاطئة اليوم. أكّد كل شيء مع شركة الطيران أو السفارة، ولا تشترِ تذكرة غير قابلة للاسترداد قبل أن تتأكد من أوراقك.",
     },
-    // The Homs Reisen ad (src/components/homs-reisen.tsx). The figures are on
-    // homs-reisen.de (check them there before changing one); the round-the-clock reply is the owner's own commitment (Jan 2027).
-    // The Homs Reisen ads. The Arabic is the agency's own wording, dialect included: keep it. Where each claim comes
-    // from: public/homs-reisen/README.md.
+    // The Homs Reisen ads (src/components/homs-reisen.tsx). The titles are the agency's own wording, dialect included:
+    // keep them. `message` is what WhatsApp has typed in for the visitor. Where each claim comes from:
+    // public/homs-reisen/README.md.
     homs: {
       label: "إعلان",
       rating: "4.9",
       ratedOn: "على Google",
       reply: "نرد عليك على مدار الساعة 24/7",
+      whatsapp: "واتساب",
       name: "حمص للسياحة والسفر",
       flights: {
         title: "حاجتك تدوير وخلينا نلاقيلك أنسب طريق!",
         cta: "احجز رحلتك",
+        message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز تذكرة طيران.",
         alt: "الجامع الأموي والمدينة القديمة في دمشق",
       },
       visa: {
         title: "لازملك تأشيرة ومتردد كيف تقدم؟",
         cta: "اطلب تأشيرتك",
+        message: "مرحباً، وصلت لعندكم من fly.sy وبدي أقدّم على تأشيرة.",
         alt: "جواز سفر وتأشيرة",
       },
       umrah: {
         title: "تفرغ للعبادة واترك باقي التفاصيل علينا",
         cta: "احجز عمرتك",
+        message: "مرحباً، وصلت لعندكم من fly.sy وبدي أحجز عمرة.",
         alt: "المسجد النبوي في المدينة المنورة ليلاً",
       },
     },
@@ -652,20 +655,24 @@ const messages = {
       rating: "4.9",
       ratedOn: "on Google",
       reply: "We reply 24/7",
+      whatsapp: "WhatsApp",
       name: "Homs Reisen",
       flights: {
         title: "Enough searching. Let us find your best way there!",
         cta: "Book my flight",
+        message: "Hello, I found you on fly.sy and I'd like to book a flight.",
         alt: "The Umayyad Mosque and the old city of Damascus",
       },
       visa: {
         title: "Need a visa but not sure how to apply?",
         cta: "Apply for my visa",
+        message: "Hello, I found you on fly.sy and I'd like to apply for a visa.",
         alt: "A passport and a visa",
       },
       umrah: {
         title: "Focus on worship and leave the details to us",
         cta: "Book my Umrah",
+        message: "Hello, I found you on fly.sy and I'd like to book an Umrah trip.",
         alt: "The Prophet's Mosque in Madinah at night",
       },
     },
