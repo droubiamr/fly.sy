@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { MessageCircleMore } from "lucide-react"
 import { getI18n } from "@/lib/i18n"
 import type { Locale } from "@/lib/types"
 
@@ -61,6 +62,10 @@ export function HomsReisen({ offer, locale }: { offer: Offer; locale: Locale }) 
           <Image src="/homs-reisen/logo.svg" alt={m.homs.name} width={431} height={104} unoptimized loading="lazy" className="h-8 w-auto" />
           <span className="mt-3 text-[21px] leading-snug font-bold text-balance">{copy.title}</span>
           <span className="mt-1.5 text-[13.5px] leading-relaxed text-white/85">{copy.text}</span>
+          <span className="mt-3 flex items-center gap-2 text-[14.5px] font-bold text-[#ffc069]">
+            <MessageCircleMore className="size-[18px] shrink-0" strokeWidth={2.4} aria-hidden="true" />
+            {m.homs.reply}
+          </span>
           <span className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="inline-flex h-11 items-center rounded-lg bg-[#e0871a] px-5 text-[15px] font-bold text-[#01203f] transition-colors duration-100 ease-out group-hover:bg-[#f09a30]">
               {copy.cta}
